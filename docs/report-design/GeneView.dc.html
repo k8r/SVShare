@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gene view</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0b5cad}a:hover{color:#08427c}
+th{text-align:left;font-weight:600;font-size:12px;color:#59636e;padding:10px 12px;border-bottom:1px solid #d1d9e0;white-space:nowrap;background:#f6f8fa}
+.details-col{position:sticky;right:0;background:#ffffff;box-shadow:-1px 0 0 #e6eaef}
+th.details-col{background:#f6f8fa}
+.details-button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid #0b5cad;border-radius:8px;background:#ffffff;color:#0b5cad;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.details-button:hover{background:#0b5cad;color:#ffffff}
+.details-button:focus-visible{outline:2px solid #0b5cad;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:#f6f8fa}
+tbody tr:hover .details-button{background:#0b5cad;color:#ffffff}
+td{padding:12px;border-bottom:1px solid #e6eaef;vertical-align:top;font-size:14px}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1f2328; background: #ffffff; min-height: 100vh">
+  <main style="max-width: 1280px; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 28px">
+    <section style="display: flex; flex-direction: column; gap: 6px">
+      <a href="Main.dc.html" style="font-size: 13px">← All SVs</a>
+      <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700">RAD51C</h1>
+      <p style="margin: 0; font-size: 18px">RAD51 paralog C</p>
+      <p style="margin: 0; font-size: 13px; color: #59636e">HGNC:9820 · ENSG00000108384.18 · 16 transcripts near SVs in this report, 1 MANE Select</p>
+    </section>
+
+    <section aria-label="About the gene" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
+      <div style="border: 1px solid #d1d9e0; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Summary</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 24px; max-width: 80ch">This gene is a member of the RAD51 family. RAD51 family members are highly similar to bacterial RecA and Saccharomyces cerevisiae Rad51 and are known to be involved in the homologous recombination and repair of DNA. This protein can interact with other RAD51 paralogs and is reported to be important for Holliday junction resolution. Mutations in this gene are associated with Fanconi anemia-like syndrome. This gene is one of four localized to a region of chromosome 17q23 where amplification occurs frequently in breast tumors. Overexpression of the four genes during amplification has been observed and suggests a possible role in tumor progression. Alternative splicing results in multiple transcript variants.</p>
+        <span style="font-size: 13px; color: #59636e">From NCBI Gene: provided by RefSeq, Jul 2013</span>
+      </div>
+      <div style="border: 1px solid #d1d9e0; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">ClinGen dosage sensitivity</h2>
+        <div style="display: flex; gap: 12px; align-items: flex-start">
+          <span style="min-width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 2px solid #1f2328; border-radius: 8px; font-size: 20px; font-weight: 700">3</span>
+          <span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px">Haploinsufficiency</b><span style="font-size: 14px">Sufficient evidence for dosage pathogenicity</span><span style="font-size: 12px; color: #59636e">Matters most for deletions</span></span>
+        </div>
+        <div style="display: flex; gap: 12px; align-items: flex-start">
+          <span style="min-width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #aeb6bf; border-radius: 8px; font-size: 20px; font-weight: 600; color: #59636e">0</span>
+          <span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px">Triplosensitivity</b><span style="font-size: 14px">No evidence available</span><span style="font-size: 12px; color: #59636e">Matters most for duplications</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="gene-svs-heading" style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between">
+        <h2 id="gene-svs-heading" style="margin: 0; font-size: 20px; font-weight: 600">SVs in this report that hit RAD51C</h2>
+        <span style="font-size: 13px; color: #59636e">1 of 450 · SVs only near the gene are left out</span>
+      </div>
+      <div style="overflow-x: auto; border: 1px solid #d1d9e0; border-radius: 12px">
+        <table style="border-collapse: collapse; width: 100%; min-width: 820px">
+          <thead>
+            <tr><th>Type</th><th>Size</th><th>Parts hit</th><th>Location</th><th>CoLoRSdb</th><th>Samples</th><th>Weakest support</th><th class="details-col"><span class="sr-only">Details</span></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>INS</td>
+              <td>216 bp</td>
+              <td>intron 7 of the MANE Select transcript</td>
+              <td style="white-space: nowrap">chr17:58,726,417</td>
+              <td>0.18%</td>
+              <td style="white-space: nowrap">E01 1/1 · K01 0/1</td>
+              <td>4</td>
+              <td class="details-col" style="vertical-align: middle"><a class="details-button" href="SVDetail.dc.html" aria-label="Details for the SV at chr17:58,726,417">Details<span aria-hidden="true">→</span></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script>
+// Open an SV's details when its row is clicked, unless the click was on a link or
+// button in the row, or finished selecting text in it.
+document.addEventListener("click", function (event) {
+  if (event.target.closest("a, button")) {
+    return;
+  }
+  const row = event.target.closest("tbody tr");
+  const details = row ? row.querySelector(".details-button") : null;
+  if (!details) {
+    return;
+  }
+  const selection = window.getSelection();
+  if (selection && !selection.isCollapsed && row.contains(selection.anchorNode)) {
+    return;
+  }
+  details.click();
+});
+</script>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

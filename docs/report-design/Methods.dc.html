@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How this report was made</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0b5cad}a:hover{color:#08427c}
+.tool{display:inline-flex;align-items:center;padding:2px 10px;margin:0 4px 4px 0;border-radius:999px;background:#ddf4ff;color:#0b5cad;font-size:13px;font-weight:600;text-decoration:none}
+.tool:hover{background:#b6e3ff;color:#08427c}
+.tool:focus-visible,.copy-button:focus-visible{outline:2px solid #0b5cad;outline-offset:2px}
+.card{border:1px solid #d1d9e0;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.card-title{margin:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:20px;font-weight:500}
+.substeps-title{margin:12px 0 0 0;font-size:13px;font-weight:600;color:#59636e;text-transform:uppercase;letter-spacing:.04em}
+.substeps{margin-left:13px;padding-left:24px;display:flex;flex-direction:column}
+.substep{display:flex;flex-direction:column;gap:10px;padding:20px 0;scroll-margin-top:16px}
+.substep + .substep{border-top:1px solid #e6eaef}
+.substep:first-child{padding-top:4px}
+.substep:last-child{padding-bottom:4px}
+.step-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.step-number{width:28px;height:28px;border-radius:50%;background:#1f2328;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex:none}
+.step-title{margin:0;font-size:16px;font-weight:600;flex:1 1 auto}
+.step-tools{display:inline-flex;flex-wrap:wrap}
+.step-text{margin:0;font-size:14px;line-height:22px}
+.command-row{display:grid;grid-template-columns:120px 1fr auto;gap:12px;align-items:start}
+.command-label{font-size:13px;font-weight:600;padding-top:10px}
+.command{margin:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;line-height:20px;background:#f6f8fa;border:1px solid #e6eaef;border-radius:8px;padding:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.copy-button{min-height:36px;padding:0 12px;border:1px solid #d1d9e0;border-radius:8px;background:#ffffff;font:inherit;font-size:13px;font-weight:500;color:#1f2328;cursor:pointer}
+.placeholder{border:1px dashed #aeb6bf;border-radius:8px;padding:10px 12px;font-size:13px;color:#59636e;background:#fbfcfd}
+.placeholder-tag{display:inline-block;padding:1px 6px;margin-right:6px;border-radius:4px;background:#e6eaef;color:#1f2328;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.version{margin:0;font-size:13px;color:#59636e}
+.inline-path{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;background:#f6f8fa;border:1px solid #e6eaef;border-radius:4px;padding:1px 4px}
+.file-row{display:grid;grid-template-columns:120px 1fr;gap:12px;margin-top:8px;font-style:normal;color:#1f2328}
+.file-row code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;overflow-wrap:anywhere}
+@media (max-width:640px){.command-row{grid-template-columns:1fr auto}.command-label{grid-column:1 / -1;padding-top:0}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1f2328; background: #ffffff; min-height: 100vh">
+  <main style="max-width: 1280px; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <a href="Main.dc.html" style="font-size: 13px">← All SVs</a>
+      <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700">How this report was made</h1>
+    </section>
+
+    <section aria-labelledby="analyze-title" class="card">
+      <h2 id="analyze-title" class="card-title">svshare analyze</h2>
+      <div class="placeholder"><span class="placeholder-tag">Placeholder</span> SVShare doesn’t save the analyze command yet. It would show the command as it was typed, with the reference, gnomAD, CoLoRSdb and GENCODE files given.</div>
+      <div class="placeholder"><span class="placeholder-tag">Placeholder</span> When analyze ran, and SVShare’s version.</div>
+      <h3 class="substeps-title">Tools analyze ran</h3>
+      <div class="substeps">
+        <section id="step-1" class="substep" aria-labelledby="step-1-title">
+          <div class="step-head">
+            <span class="step-number">1</span>
+            <h3 id="step-1-title" class="step-title">Measure each sample’s read depth</h3>
+            <span class="step-tools"><a class="tool" href="https://github.com/brentp/mosdepth" target="_blank" rel="noopener">mosdepth<span aria-hidden="true"> ↗</span></a></span>
+          </div>
+          <p class="step-text">SVShare requires an SV to have supporting reads equal to 30% of the sample’s mean depth.</p>
+          <div class="command-row"><span class="command-label">E01.merged</span><pre class="command">mosdepth --no-per-base --fast-mode --threads 4 /Volumes/Patriot/Data/SVShare/K01_E01_v3/E01.merged /Volumes/Patriot/Data/MinimapPipeline/E01.merged.bam</pre><button type="button" class="copy-button">Copy</button></div><div class="command-row"><span class="command-label">K01.merged</span><pre class="command">mosdepth --no-per-base --fast-mode --threads 4 /Volumes/Patriot/Data/SVShare/K01_E01_v3/K01.merged /Volumes/Patriot/Data/MinimapPipeline/K01.merged.bam</pre><button type="button" class="copy-button">Copy</button></div><p class="version">mosdepth <i>version not saved yet</i></p>
+        </section>
+        <section id="step-2" class="substep" aria-labelledby="step-2-title">
+          <div class="step-head">
+            <span class="step-number">2</span>
+            <h3 id="step-2-title" class="step-title">Call SVs in each sample</h3>
+            <span class="step-tools"><a class="tool" href="https://github.com/fritzsedlazeck/Sniffles" target="_blank" rel="noopener">Sniffles2<span aria-hidden="true"> ↗</span></a><a class="tool" href="https://github.com/tjiangHIT/cuteSV" target="_blank" rel="noopener">cuteSV<span aria-hidden="true"> ↗</span></a></span>
+          </div>
+          
+          <div class="command-row"><span class="command-label">E01.merged</span><pre class="command">sniffles --input /Volumes/Patriot/Data/MinimapPipeline/E01.merged.bam --reference /Volumes/Patriot/Data/hg38.fa --vcf /Volumes/Patriot/Data/SVShare/K01_E01_v3/E01.merged.sniffles2.vcf --threads 4 --allow-overwrite</pre><button type="button" class="copy-button">Copy</button></div><div class="command-row"><span class="command-label">E01.merged</span><pre class="command">cuteSV /Volumes/Patriot/Data/MinimapPipeline/E01.merged.bam /Volumes/Patriot/Data/hg38.fa /Volumes/Patriot/Data/SVShare/K01_E01_v3/E01.merged.cutesv.vcf /Volumes/Patriot/Data/SVShare/K01_E01_v3/E01.merged.cutesv_work --threads 4 --genotype --min_support 9 --max_cluster_bias_INS 1000 --diff_ratio_merging_INS 0.9 --max_cluster_bias_DEL 1000 --diff_ratio_merging_DEL 0.5</pre><button type="button" class="copy-button">Copy</button></div><div class="command-row"><span class="command-label">K01.merged</span><pre class="command">sniffles --input /Volumes/Patriot/Data/MinimapPipeline/K01.merged.bam --reference /Volumes/Patriot/Data/hg38.fa --vcf /Volumes/Patriot/Data/SVShare/K01_E01_v3/K01.merged.sniffles2.vcf --threads 4 --allow-overwrite</pre><button type="button" class="copy-button">Copy</button></div><div class="command-row"><span class="command-label">K01.merged</span><pre class="command">cuteSV /Volumes/Patriot/Data/MinimapPipeline/K01.merged.bam /Volumes/Patriot/Data/hg38.fa /Volumes/Patriot/Data/SVShare/K01_E01_v3/K01.merged.cutesv.vcf /Volumes/Patriot/Data/SVShare/K01_E01_v3/K01.merged.cutesv_work --threads 4 --genotype --min_support 9 --max_cluster_bias_INS 1000 --diff_ratio_merging_INS 0.9 --max_cluster_bias_DEL 1000 --diff_ratio_merging_DEL 0.5</pre><button type="button" class="copy-button">Copy</button></div><p class="version">Sniffles2 <i>version not saved yet</i> · cuteSV <i>version not saved yet</i></p>
+        </section>
+        <section id="step-3" class="substep" aria-labelledby="step-3-title">
+          <div class="step-head">
+            <span class="step-number">3</span>
+            <h3 id="step-3-title" class="step-title">Drop calls the sample doesn’t have</h3>
+            <span class="step-tools"><a class="tool" href="https://samtools.github.io/bcftools/" target="_blank" rel="noopener">bcftools<span aria-hidden="true"> ↗</span></a></span>
+          </div>
+          <p class="step-text">Removes calls genotyped as “ref” (0/0): a few reads suggested an SV, but most showed the reference.</p>
+          <div class="command-row"><span class="command-label">E01.merged</span><pre class="command">bcftools view --exclude &#x27;GT=&quot;ref&quot;&#x27; /Volumes/Patriot/Data/SVShare/K01_E01_v3/E01.merged.sniffles2.vcf -o /Volumes/Patriot/Data/SVShare/K01_E01_v3/E01.merged.sniffles2.called.vcf</pre><button type="button" class="copy-button">Copy</button></div><div class="command-row"><span class="command-label">E01.merged</span><pre class="command">bcftools view --exclude &#x27;GT=&quot;ref&quot;&#x27; /Volumes/Patriot/Data/SVShare/K01_E01_v3/E01.merged.cutesv.vcf -o /Volumes/Patriot/Data/SVShare/K01_E01_v3/E01.merged.cutesv.called.vcf</pre><button type="button" class="copy-button">Copy</button></div><div class="command-row"><span class="command-label">K01.merged</span><pre class="command">bcftools view --exclude &#x27;GT=&quot;ref&quot;&#x27; /Volumes/Patriot/Data/SVShare/K01_E01_v3/K01.merged.sniffles2.vcf -o /Volumes/Patriot/Data/SVShare/K01_E01_v3/K01.merged.sniffles2.called.vcf</pre><button type="button" class="copy-button">Copy</button></div><div class="command-row"><span class="command-label">K01.merged</span><pre class="command">bcftools view --exclude &#x27;GT=&quot;ref&quot;&#x27; /Volumes/Patriot/Data/SVShare/K01_E01_v3/K01.merged.cutesv.vcf -o /Volumes/Patriot/Data/SVShare/K01_E01_v3/K01.merged.cutesv.called.vcf</pre><button type="button" class="copy-button">Copy</button></div><p class="version">bcftools <i>version not saved yet</i></p>
+        </section>
+        <section id="step-4" class="substep" aria-labelledby="step-4-title">
+          <div class="step-head">
+            <span class="step-number">4</span>
+            <h3 id="step-4-title" class="step-title">Group calls of the same SV</h3>
+            <span class="step-tools"><a class="tool" href="https://github.com/mkirsche/Jasmine" target="_blank" rel="noopener">Jasmine<span aria-hidden="true"> ↗</span></a></span>
+          </div>
+          <p class="step-text">Each group becomes one SV in the report.</p>
+          <div class="command-row"><span class="command-label">All samples</span><pre class="command">jasmine file_list=/Volumes/Patriot/Data/SVShare/K01_E01_v3/all_calls.merged.jasmine_inputs.txt out_file=/Volumes/Patriot/Data/SVShare/K01_E01_v3/all_calls.merged.vcf out_dir=/Volumes/Patriot/Data/SVShare/K01_E01_v3 threads=4 max_dist_linear=0.5 min_dist=100 max_dist=1000000000 kd_tree_norm=2 min_seq_id=0 min_overlap=0 --leave_breakpoints</pre><button type="button" class="copy-button">Copy</button></div><p class="version">Jasmine <i>version not saved yet</i></p>
+        </section>
+        <section id="step-5" class="substep" aria-labelledby="step-5-title">
+          <div class="step-head">
+            <span class="step-number">5</span>
+            <h3 id="step-5-title" class="step-title">Find SVs near gaps in the reference</h3>
+            <span class="step-tools"></span>
+          </div>
+          <p class="step-text">SVShare marks SVs within 1,000 bp of a gap, a run of N’s in the reference. It does this itself, so there’s no command.</p>
+          <div class="placeholder"><span class="placeholder-tag">Placeholder</span> The reference file comes from the analyze command, which SVShare doesn’t save yet.</div>
+        </section>
+        <section id="step-6" class="substep" aria-labelledby="step-6-title">
+          <div class="step-head">
+            <span class="step-number">6</span>
+            <h3 id="step-6-title" class="step-title">Look up how common each SV is</h3>
+            <span class="step-tools"></span>
+          </div>
+          <p class="step-text">SVShare matches each SV against the population datasets given to analyze: <a class="tool" href="https://gnomad.broadinstitute.org/" target="_blank" rel="noopener">gnomAD<span aria-hidden="true"> ↗</span></a><a class="tool" href="https://colorsdb.org/" target="_blank" rel="noopener">CoLoRSdb<span aria-hidden="true"> ↗</span></a></p>
+          <div class="placeholder"><span class="placeholder-tag">Placeholder</span> The files come from the analyze command, which SVShare doesn’t save yet. A dataset that wasn’t given shows “not given”.<span class="file-row"><b>gnomAD</b><code>/Volumes/Patriot/Data/gnomad.v4.1.sv.sites.vcf.gz</code></span><span class="file-row"><b>CoLoRSdb</b><code>/Volumes/Patriot/Data/CoLoRSdb.GRCh38.v1.2.0.pbsv.jasmine.vcf.gz</code></span></div>
+        </section>
+        <section id="step-7" class="substep" aria-labelledby="step-7-title">
+          <div class="step-head">
+            <span class="step-number">7</span>
+            <h3 id="step-7-title" class="step-title">Find the genes each SV overlaps or is near</h3>
+            <span class="step-tools"><a class="tool" href="https://bedtools.readthedocs.io/" target="_blank" rel="noopener">bedtools<span aria-hidden="true"> ↗</span></a></span>
+          </div>
+          <p class="step-text">SVShare uses the gene annotation given to analyze: <a class="tool" href="https://www.gencodegenes.org/human/" target="_blank" rel="noopener">GENCODE<span aria-hidden="true"> ↗</span></a></p>
+          <div class="placeholder"><span class="placeholder-tag">Placeholder</span> The file comes from the analyze command, which SVShare doesn’t save yet.<span class="file-row"><b>GENCODE</b><code>/Users/kate/src/SVShare/DevData/gencode/v50/gencode.v50.annotation.gtf.gz</code></span></div><div class="command-row"><span class="command-label">All samples</span><pre class="command">bedtools intersect -a /Volumes/Patriot/Data/SVShare/K01_E01_v3/sv_windows.bed -b /Users/kate/src/SVShare/DevData/gencode/v50/transcript_regions.bed -wa -wb &gt; /Volumes/Patriot/Data/SVShare/K01_E01_v3/sv_transcript_overlaps.bed</pre><button type="button" class="copy-button">Copy</button></div><p class="step-text">Gene names, summaries and dosage scores come from SVShare’s <code class="inline-path">svshare/data/gene_info.tsv</code>, built from: <a class="tool" href="https://www.genenames.org/" target="_blank" rel="noopener">HGNC<span aria-hidden="true"> ↗</span></a><a class="tool" href="https://www.ncbi.nlm.nih.gov/gene/" target="_blank" rel="noopener">NCBI Gene<span aria-hidden="true"> ↗</span></a><a class="tool" href="https://dosage.clinicalgenome.org/" target="_blank" rel="noopener">ClinGen<span aria-hidden="true"> ↗</span></a></p><p class="version">bedtools <i>version not saved yet</i> · GENCODE <i>release not saved yet</i> · gene_info.tsv <i>date not saved yet</i></p>
+        </section>
+      </div>
+    </section>
+
+    <section aria-labelledby="report-title" class="card">
+      <h2 id="report-title" class="card-title">svshare report</h2>
+      <div class="command-row"><span class="command-label">Report</span><pre class="command">python3 -m svshare report /Volumes/Patriot/Data/SVShare/K01_E01_v3/svshare.db --caller-support both --overlaps-any-gene</pre><button type="button" class="copy-button">Copy</button></div><p class="version">SVShare <i>version not saved yet</i> · made 20 Nov 2026</p>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script>
+// Copy the command next to the clicked Copy button, and say so on the button.
+document.addEventListener("click", function (event) {
+  const button = event.target.closest(".copy-button");
+  if (!button) {
+    return;
+  }
+  const text = button.parentElement.querySelector(".command").textContent;
+  navigator.clipboard.writeText(text).then(function () {
+    button.textContent = "Copied";
+    setTimeout(function () {
+      button.textContent = "Copy";
+    }, 1500);
+  }).catch(function () {
+    button.textContent = "Couldn’t copy";
+  });
+});
+</script>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

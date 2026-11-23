@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Data to display mapping</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0b5cad}a:hover{color:#08427c}
+th{text-align:left;font-weight:600;font-size:12px;color:#59636e;padding:10px 12px;border-bottom:1px solid #d1d9e0;background:#f6f8fa}
+td{padding:10px 12px;border-bottom:1px solid #e6eaef;vertical-align:top;font-size:14px;line-height:20px}
+code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;background:#f6f8fa;border:1px solid #e6eaef;border-radius:4px;padding:1px 4px}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1f2328; background: #ffffff; min-height: 100vh">
+  <main style="max-width: 1280px; margin: 0 auto; padding: 48px 32px; display: flex; flex-direction: column; gap: 36px">
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700">Data to display mapping</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 24px; color: #59636e; max-width: 90ch">Where each thing on the four screens comes from in svshare.db, and the rule for showing it. Table and column names are the database’s. “Same as TSV” means the HTML uses the function tsv.py already has, so the two reports agree.</p>
+    </section>
+
+    <section aria-labelledby="map-overview" style="display: flex; flex-direction: column; gap: 12px">
+      <h2 id="map-overview" style="margin: 0; font-size: 20px; font-weight: 600">1 · Report overview</h2>
+      <div style="overflow-x: auto; border: 1px solid #d1d9e0; border-radius: 12px">
+        <table style="border-collapse: collapse; width: 100%; min-width: 980px">
+          <thead><tr><th style="width: 20%">On screen</th><th style="width: 15%">Shown as</th><th style="width: 30%">Source</th><th>Rule or note</th><th style="width: 9%">In the TSV?</th></tr></thead>
+          <tbody>
+            <tr><td>Database</td><td>Last two parts of the path</td><td>The database path given to <code>report</code></td><td>—</td><td>No</td></tr>
+            <tr><td>Samples</td><td>Names</td><td><code>calls.sample</code>, distinct</td><td>Needs a small new query</td><td>No</td></tr>
+            <tr><td>Reference build</td><td>“hg38”</td><td><b>Not stored</b></td><td>See “Not in the database yet”</td><td>No</td></tr>
+            <tr><td>Made on</td><td>Date</td><td>When <code>report</code> writes the file</td><td>—</td><td>No</td></tr>
+            <tr><td>Filters</td><td>Chips</td><td>The report’s options, as the <code>SVFilter</code> gets them</td><td>The same settings <code>report</code> prints today</td><td>No</td></tr>
+            <tr><td>Filter explanations</td><td>Opens on click or tap</td><td>Fixed text in the report’s code, filled in with each option’s value</td><td>Tool links open in a new tab</td><td>No</td></tr>
+            <tr><td>SVs passing</td><td>Big number</td><td><code>select_sv_ids</code></td><td>—</td><td>Row count</td></tr>
+            <tr><td>By type</td><td>Bar per type</td><td><code>svs.svtype</code> of the passing SVs</td><td>Bars scaled to the largest</td><td>No</td></tr>
+            <tr><td>Parts of genes hit</td><td>Bar per kind</td><td><code>sv_transcript_parts.region</code> where <code>overlaps_sv = 1</code>, grouped by <code>REGION_KINDS</code></td><td>An SV counts once per kind, so the bars can add up to more than the SVs</td><td>No</td></tr>
+            <tr><td>In a dosage-sensitive gene</td><td>Two counts</td><td><code>genes.haploinsufficiency_score</code> and <code>triplosensitivity_score</code>, for the genes the SV overlaps</td><td>Each SV counts once, by its best score of 3 (sufficient evidence) or 2 (some evidence). Scores of 0, 1, 30 and 40 don’t count</td><td>No</td></tr>
+            <tr><td>Found in a population dataset</td><td>Counts</td><td><code>svs.gnomad_af</code>, <code>svs.colorsdb_af</code> not null</td><td>“Neither” counts SVs with both null</td><td>No</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="map-table" style="display: flex; flex-direction: column; gap: 12px">
+      <h2 id="map-table" style="margin: 0; font-size: 20px; font-weight: 600">1 · SV table, one row per SV</h2>
+      <div style="overflow-x: auto; border: 1px solid #d1d9e0; border-radius: 12px">
+        <table style="border-collapse: collapse; width: 100%; min-width: 980px">
+          <thead><tr><th style="width: 20%">On screen</th><th style="width: 15%">Shown as</th><th style="width: 30%">Source</th><th>Rule or note</th><th style="width: 9%">In the TSV?</th></tr></thead>
+          <tbody>
+            <tr><td>Row order</td><td>Not shown</td><td>Order from <code>load_svs</code></td><td>The default order, and what sorting by Location uses. Ties in any other sort keep this order. Previous and next SV on the detail page follow the table's current order</td><td><code>genome_order</code></td></tr>
+            <tr><td>Genes and parts hit</td><td>Gene link, then its parts</td><td><code>transcripts.gene_name</code> and <code>sv_transcript_parts.region</code>, where <code>overlaps_sv = 1</code></td><td>Same as TSV, but parts in plain words (“start codon”, “non-coding exon”). Past two genes, “+N more genes”. Each gene name opens its gene view</td><td><code>genes</code></td></tr>
+            <tr><td>Summary</td><td>Chips: exon, intron, promoter</td><td>As above</td><td>Same as TSV <code>_overlap_summary</code></td><td><code>overlap_summary</code></td></tr>
+            <tr><td>Type</td><td>Text</td><td><code>svs.svtype</code></td><td>—</td><td><code>svtype</code></td></tr>
+            <tr><td>Size</td><td>“76 bp”, “6.3 kb”</td><td><code>svs.svlen</code></td><td>Absolute value. bp under 1,000, else kb to one decimal. “—” when there’s no length</td><td><code>svlen</code></td></tr>
+            <tr><td>gnomAD, CoLoRSdb</td><td>“0.45%”</td><td><code>svs.gnomad_af</code>, <code>svs.colorsdb_af</code></td><td>Percent, two decimals. “not found” when null</td><td><code>gnomad_af</code>, <code>colorsdb_af</code></td></tr>
+            <tr><td>Location</td><td>“chr3:3,800,589–3,800,665”</td><td><code>svs.chrom</code>, <code>pos</code>, <code>reference_end</code></td><td>One position when <code>pos</code> equals <code>reference_end</code> (insertions, breakends)</td><td><code>chrom</code>, <code>pos</code>, <code>end</code></td></tr>
+            <tr><td>Dosage</td><td>“HI 3”, “TS 0” per gene</td><td><code>genes.haploinsufficiency_score</code>, <code>triplosensitivity_score</code></td><td>The description shows on hover and in the gene view. “—” when no gene has a score</td><td>Descriptions only</td></tr>
+            <tr><td>Samples</td><td>“E01 1/1 · K01 0/1”</td><td><code>calls.sample</code>, <code>calls.genotype</code></td><td>Same rule as TSV <code>_samples</code>. Per-caller genotypes only where they differ</td><td><code>samples</code></td></tr>
+            <tr><td>Weakest support</td><td>Number</td><td><code>calls.read_support</code></td><td>Same as TSV</td><td><code>weakest_sample_support</code></td></tr>
+            <tr><td>Details</td><td>Button at the end of the row</td><td><code>svs.sv_id</code></td><td>Opens the SV detail, as does a click anywhere else in the row except a link or a text selection. Stays in view when the table scrolls sideways</td><td>—</td></tr>
+            <tr><td>Near a reference gap</td><td>Warning in the row</td><td><code>svs.near_reference_gap</code></td><td>Only with <code>--near-reference-gap include</code> or <code>only</code></td><td><code>near_reference_gap</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="map-detail" style="display: flex; flex-direction: column; gap: 12px">
+      <h2 id="map-detail" style="margin: 0; font-size: 20px; font-weight: 600">2 · SV detail</h2>
+      <div style="overflow-x: auto; border: 1px solid #d1d9e0; border-radius: 12px">
+        <table style="border-collapse: collapse; width: 100%; min-width: 980px">
+          <thead><tr><th style="width: 20%">On screen</th><th style="width: 15%">Shown as</th><th style="width: 30%">Source</th><th>Rule or note</th><th style="width: 9%">In the TSV?</th></tr></thead>
+          <tbody>
+            <tr><td>Heading</td><td>“Deletion of 76 bp in LRRN1”</td><td><code>svs.svtype</code>, <code>svlen</code>, the overlapped genes’ names</td><td>Type in words; genes past two become “3 genes”</td><td>—</td></tr>
+            <tr><td>Starts, Ends on the reference</td><td>Positions</td><td><code>svs.pos</code>, <code>svs.reference_end</code></td><td>The VCF END isn’t shown; it can be a breakend’s mate</td><td><code>pos</code>, <code>end</code></td></tr>
+            <tr><td>How closely the calls agree</td><td>“starts within 56 bp, lengths within 1 bp”</td><td><code>svs.start_spread</code>, <code>svs.length_spread</code></td><td>New to the report</td><td>No</td></tr>
+            <tr><td>How common</td><td>Percent and record ID</td><td><code>svs.gnomad_af</code>, <code>gnomad_id</code>, <code>colorsdb_af</code>, <code>colorsdb_id</code></td><td>gnomAD IDs can link out. CoLoRSdb IDs are SVShare’s own “chrom:pos:type” labels, so no link</td><td>AFs only</td></tr>
+            <tr><td>Reference gap</td><td>Sentence</td><td><code>svs.near_reference_gap</code></td><td>“Not near a gap” when null</td><td><code>near_reference_gap</code></td></tr>
+            <tr><td>Samples and calls</td><td>Table, one row per call</td><td><code>calls.sample</code>, <code>caller</code>, <code>genotype</code>, <code>read_support</code>, <code>reference_support</code>, <code>pos</code>, <code>svlen</code></td><td>“3 of 7” = <code>read_support</code> of <code>read_support + reference_support</code>. Needs <code>sv_calls</code> to also return <code>pos</code> and <code>svlen</code></td><td>Support only</td></tr>
+            <tr><td>Transcript window</td><td>Ruler, “chr3:3,799,589–3,801,665”</td><td><code>svs.pos</code>, <code>reference_end</code>, with <code>VIEW_MARGIN_FRACTION</code> and <code>MIN_VIEW_MARGIN</code></td><td>Not stored. Worked out with the rule <code>write_sv_windows_bed</code> uses</td><td>No</td></tr>
+            <tr><td>Transcript rows</td><td>Label and track</td><td><code>transcripts.transcript_id</code>, <code>mane_select</code>, <code>transcript_type</code>, <code>strand</code></td><td>MANE Select first, then by parts hit. Three shown, the rest behind “Show N more”</td><td>No</td></tr>
+            <tr><td>Part blocks</td><td>Exon box, promoter bar, intron line</td><td><code>sv_transcript_parts</code>, both <code>overlaps_sv</code> values: <code>region</code>, <code>number</code>, <code>pos</code>, <code>end_pos</code></td><td>Dark when <code>overlaps_sv = 1</code>, light when nearby. Clipped to the window. The only place the nearby parts appear</td><td>No</td></tr>
+            <tr><td>“Show as a table”</td><td>Table of parts</td><td>Same as the part blocks</td><td>The same information without the drawing, for screen readers and copying</td><td>No</td></tr>
+            <tr><td>Gene card</td><td>Name, full name, IDs, summary, dosage</td><td><code>transcripts.gene_name</code>, <code>gene_id</code>; <code>genes.hgnc_id</code>, <code>full_name</code>, <code>summary</code>, scores</td><td>The summary is the long-term item “gene summaries in the HTML report”</td><td>Full name and dosage</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="map-gene" style="display: flex; flex-direction: column; gap: 12px">
+      <h2 id="map-gene" style="margin: 0; font-size: 20px; font-weight: 600">3 · Gene view</h2>
+      <div style="overflow-x: auto; border: 1px solid #d1d9e0; border-radius: 12px">
+        <table style="border-collapse: collapse; width: 100%; min-width: 980px">
+          <thead><tr><th style="width: 20%">On screen</th><th style="width: 15%">Shown as</th><th style="width: 30%">Source</th><th>Rule or note</th><th style="width: 9%">In the TSV?</th></tr></thead>
+          <tbody>
+            <tr><td>Name, full name, IDs</td><td>Heading</td><td><code>transcripts.gene_name</code>, <code>gene_id</code>; <code>genes.hgnc_id</code>, <code>full_name</code></td><td>Unnamed genes show their ENSG ID as the name, as GENCODE does</td><td>Name and full name</td></tr>
+            <tr><td>Transcript count</td><td>“16 transcripts near SVs”</td><td><code>transcripts</code> with this <code>gene_id</code></td><td>Only transcripts near some SV are stored, so this isn’t the gene’s total</td><td>No</td></tr>
+            <tr><td>Summary and its source</td><td>Paragraph and credit line</td><td><code>genes.summary</code></td><td>The credit is the summary’s closing “[provided by …]”, moved to its own line</td><td>No</td></tr>
+            <tr><td>ClinGen dosage</td><td>Score badge and description</td><td><code>genes.haploinsufficiency_score</code>, <code>haploinsufficiency</code>, <code>triplosensitivity_score</code>, <code>triplosensitivity</code></td><td>“Not scored” when null. Notes which SV type each matters for</td><td>Descriptions only</td></tr>
+            <tr><td>SVs that hit it</td><td>Table</td><td>The report’s SVs with a part of this gene where <code>overlaps_sv = 1</code></td><td>“intron 7 of the MANE Select transcript” from <code>region</code>, <code>number</code> and <code>mane_select</code></td><td>No</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="map-methods" style="display: flex; flex-direction: column; gap: 12px">
+      <h2 id="map-methods" style="margin: 0; font-size: 20px; font-weight: 600">4 · How this report was made</h2>
+      <div style="overflow-x: auto; border: 1px solid #d1d9e0; border-radius: 12px">
+        <table style="border-collapse: collapse; width: 100%; min-width: 980px">
+          <thead><tr><th style="width: 20%">On screen</th><th style="width: 15%">Shown as</th><th style="width: 30%">Source</th><th>Rule or note</th><th style="width: 9%">In the TSV?</th></tr></thead>
+          <tbody>
+            <tr><td>Tools analyze ran</td><td>Numbered steps inside the analyze card</td><td>Fixed in the report’s code, in the order analyze runs them</td><td>Steps SVShare does itself (reference gaps, frequencies) say so and have no command</td><td>No</td></tr>
+            <tr><td>Commands</td><td>Code block with a Copy button</td><td><code>commands.command</code>, put in a step by <code>commands.tool</code></td><td>Labeled with <code>commands.sample</code>, or “All samples” when it’s null. Kept in the order they were saved</td><td>No</td></tr>
+            <tr><td>Tool links</td><td>Blue pill with ↗</td><td>Fixed in the report’s code, one per tool</td><td>The tool’s website or GitHub page, opened in a new tab</td><td>No</td></tr>
+            <tr><td>The analyze command</td><td>Code block at the top of the analyze card</td><td><b>Not stored</b></td><td>Placeholder for now. See “Not in the database yet”</td><td>No</td></tr>
+            <tr><td>Versions and when analyze ran</td><td>Line under each step</td><td><b>Not stored</b></td><td>Placeholder for now. See “Not in the database yet”</td><td>No</td></tr>
+            <tr><td>The report command</td><td>Its own card, after analyze</td><td>Written by <code>report</code> from its own options</td><td>Shows the database path and every option that isn’t the default</td><td>No</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="map-missing" style="display: flex; flex-direction: column; gap: 12px">
+      <h2 id="map-missing" style="margin: 0; font-size: 20px; font-weight: 600">Not in the database yet</h2>
+      <div style="overflow-x: auto; border: 1px solid #d1d9e0; border-radius: 12px">
+        <table style="border-collapse: collapse; width: 100%; min-width: 980px">
+          <thead><tr><th style="width: 24%">Wanted on screen</th><th style="width: 38%">Why it’s missing</th><th>What would add it</th></tr></thead>
+          <tbody>
+            <tr><td>Reference build (hg38)</td><td>analyze takes <code>--reference</code> but doesn’t save which genome it was</td><td>A small table of run details: reference, GENCODE release, date</td></tr>
+            <tr><td>The analyze command</td><td>The <code>commands</code> table has the tools analyze ran, but not the <code>svshare analyze</code> command itself, which has the reference, gnomAD, CoLoRSdb and GENCODE files</td><td>Save it as one more row in <code>commands</code>, or in the run details table</td></tr>
+            <tr><td>When analyze ran, and tool versions</td><td>The <code>commands</code> table has each command, but no date or version</td><td>The same run details table</td></tr>
+            <tr><td>Inserted or deleted sequence</td><td>Not stored</td><td>The long-term item “store SV sequences”</td></tr>
+            <tr><td>A breakend’s mate</td><td>Its chromosome and position are only in the VCF ALT or CHR2</td><td>The long-term idea of storing them as their own fields</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

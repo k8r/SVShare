@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SV detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0b5cad}a:hover{color:#08427c}
+th{text-align:left;font-weight:600;font-size:12px;color:#59636e;padding:10px 12px;border-bottom:1px solid #d1d9e0;white-space:nowrap;background:#f6f8fa}
+td{padding:10px 12px;border-bottom:1px solid #e6eaef;vertical-align:top;font-size:14px}
+dt{font-size:12px;font-weight:600;color:#59636e}
+dd{margin:0 0 10px 0;font-size:15px}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1f2328; background: #ffffff; min-height: 100vh">
+  <main style="max-width: 1280px; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 28px">
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <nav aria-label="SVs" style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px">
+        <a href="Main.dc.html">← All SVs</a>
+        <span aria-hidden="true" style="color: #aeb6bf">|</span>
+        <a href="#">← Previous SV</a>
+        <a href="#">Next SV →</a>
+      </nav>
+      <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700">Deletion of 76 bp in LRRN1</h1>
+      <p style="margin: 0; font-size: 15px; color: #59636e">chr3:3,800,589–3,800,665 · in both samples · found by both callers</p>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap">
+        <span style="padding: 2px 8px; border-radius: 4px; background: #1f2328; color: #ffffff; font-size: 12px">exon</span>
+        <span style="padding: 2px 8px; border-radius: 4px; background: #e6eaef; color: #1f2328; font-size: 12px">intron</span>
+        <span style="padding: 2px 8px; border-radius: 4px; background: #59636e; color: #ffffff; font-size: 12px">promoter</span>
+      </div>
+    </section>
+
+    <section aria-label="Facts" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+      <div style="border: 1px solid #d1d9e0; border-radius: 12px; padding: 20px">
+        <h2 style="margin: 0 0 12px 0; font-size: 16px; font-weight: 600">Where and what</h2>
+        <dl style="margin: 0">
+          <dt>Type and length</dt><dd>DEL · 76 bp</dd>
+          <dt>Starts</dt><dd>chr3:3,800,589</dd>
+          <dt>Ends on the reference</dt><dd>3,800,665</dd>
+          <dt>How closely the calls agree</dt><dd>starts within 56 bp, lengths within 1 bp</dd>
+        </dl>
+      </div>
+      <div style="border: 1px solid #d1d9e0; border-radius: 12px; padding: 20px">
+        <h2 style="margin: 0 0 12px 0; font-size: 16px; font-weight: 600">How common</h2>
+        <dl style="margin: 0">
+          <dt><a href="https://gnomad.broadinstitute.org/" target="_blank" rel="noopener">gnomAD<span aria-hidden="true"> ↗</span></a></dt><dd>0.45% · <a href="#">gnomAD-SV_v3_DEL_chr3_646ea7c9</a></dd>
+          <dt><a href="https://colorsdb.org/" target="_blank" rel="noopener">CoLoRSdb<span aria-hidden="true"> ↗</span></a></dt><dd style="color: #59636e">not found</dd>
+        </dl>
+      </div>
+      <div style="border: 1px solid #d1d9e0; border-radius: 12px; padding: 20px">
+        <h2 style="margin: 0 0 12px 0; font-size: 16px; font-weight: 600">Reference gap</h2>
+        <p style="margin: 0; font-size: 15px">Not near a gap in the reference</p>
+        <p style="margin: 8px 0 0 0; font-size: 13px; color: #59636e">If it were, this would say how close, like “350 bp from 20 unknown bases”, with a warning.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="calls-heading" style="display: flex; flex-direction: column; gap: 12px">
+      <h2 id="calls-heading" style="margin: 0; font-size: 20px; font-weight: 600">Samples and calls</h2>
+      <div style="overflow-x: auto; border: 1px solid #d1d9e0; border-radius: 12px">
+        <table style="border-collapse: collapse; width: 100%; min-width: 720px">
+          <thead>
+            <tr><th>Sample</th><th>Caller</th><th>Genotype</th><th>Reads for the SV</th><th>Call starts</th><th>Call length</th></tr>
+          </thead>
+          <tbody>
+            <tr><td rowspan="2" style="font-weight: 600">E01.merged</td><td>sniffles2</td><td>0/1</td><td>3 of 7</td><td>3,800,539</td><td>75 bp</td></tr>
+            <tr><td>cutesv</td><td>0/1</td><td>3 of 7</td><td>3,800,533</td><td>75 bp</td></tr>
+            <tr><td rowspan="2" style="font-weight: 600">K01.merged</td><td>sniffles2</td><td>0/1</td><td>4 of 9</td><td>3,800,589</td><td>76 bp</td></tr>
+            <tr><td>cutesv</td><td>0/1</td><td>5 of 9</td><td>3,800,572</td><td>76 bp</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #59636e">“3 of 7”: 3 reads support the SV out of the 7 the caller counted there. Callers count differently, so compare within a caller.</p>
+    </section>
+
+    <section aria-labelledby="context-heading" style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between">
+        <h2 id="context-heading" style="margin: 0; font-size: 20px; font-weight: 600">Transcripts around the SV</h2>
+        <span style="font-size: 13px; color: #59636e">chr3:3,799,589–3,801,665: the SV plus 1,000 bp on each side · + strand</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: #1f2328">
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 18px; height: 12px; background: #1f2328; border-radius: 2px"></span>Exon the SV hits</span>
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 18px; height: 12px; background: #c3cad2; border-radius: 2px"></span>Exon nearby</span>
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 18px; height: 6px; background: #59636e"></span>Promoter</span>
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 18px; height: 2px; background: #1f2328"></span>Intron (dark: hit, light: nearby)</span>
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 14px; height: 14px; background: #fde7d6; border: 1px solid #c2410c"></span>The SV</span>
+      </div>
+      <div style="overflow-x: auto; border: 1px solid #d1d9e0; border-radius: 12px; padding: 16px 0">
+        <div style="position: relative; width: 1200px; height: 236px">
+          <div aria-hidden="true" style="position: absolute; left: 693px; top: 0px; width: 33px; height: 236px; background: #fde7d6; border-left: 1px solid #c2410c; border-right: 1px solid #c2410c"></div>
+
+          <div style="position: absolute; left: 260px; top: 0px; width: 900px; height: 28px; border-bottom: 1px solid #d1d9e0; font-size: 11px; color: #59636e">
+            <span style="position: absolute; left: 0px; top: 4px">3,799,589</span>
+            <span style="position: absolute; left: 158px; top: 4px">3,800,000</span>
+            <span style="position: absolute; left: 375px; top: 4px">3,800,500</span>
+            <span style="position: absolute; left: 591px; top: 4px">3,801,000</span>
+            <span style="position: absolute; left: 808px; top: 4px">3,801,500</span>
+          </div>
+
+          <div style="position: absolute; left: 16px; top: 44px; width: 232px; font-size: 13px; line-height: 18px"><b>LRRN1</b> ENST00000319331.4<br><span style="color: #59636e">MANE Select</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 53px; width: 143px; height: 14px; background: #c3cad2; border-radius: 2px"></div>
+          <div aria-hidden="true" style="position: absolute; left: 403px; top: 59px; width: 757px; height: 2px; background: #1f2328"></div>
+
+          <div style="position: absolute; left: 16px; top: 104px; width: 232px; font-size: 13px; line-height: 18px">ENST00000934611.2<br><span style="color: #59636e">protein coding</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 116px; width: 461px; height: 8px; background: #59636e"></div>
+          <div aria-hidden="true" style="position: absolute; left: 721px; top: 113px; width: 257px; height: 14px; background: #1f2328; border-radius: 2px"></div>
+          <div aria-hidden="true" style="position: absolute; left: 978px; top: 119px; width: 182px; height: 2px; background: #c3cad2"></div>
+
+          <div style="position: absolute; left: 16px; top: 164px; width: 232px; font-size: 13px; line-height: 18px">ENST00000909966.2<br><span style="color: #59636e">protein coding</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 173px; width: 143px; height: 14px; background: #c3cad2; border-radius: 2px"></div>
+          <div aria-hidden="true" style="position: absolute; left: 403px; top: 179px; width: 486px; height: 2px; background: #1f2328"></div>
+          <div aria-hidden="true" style="position: absolute; left: 889px; top: 173px; width: 89px; height: 14px; background: #c3cad2; border-radius: 2px"></div>
+          <div aria-hidden="true" style="position: absolute; left: 978px; top: 179px; width: 182px; height: 2px; background: #c3cad2"></div>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+        <button type="button" style="min-height: 44px; padding: 0 16px; border: 1px solid #d1d9e0; border-radius: 8px; background: #ffffff; font: inherit; font-size: 14px; font-weight: 500; color: #1f2328">Show 12 more transcripts</button>
+        <button type="button" style="min-height: 44px; padding: 0 16px; border: 1px solid #d1d9e0; border-radius: 8px; background: #ffffff; font: inherit; font-size: 14px; font-weight: 500; color: #1f2328">Show as a table</button>
+        <span style="font-size: 13px; color: #59636e">MANE Select first, then transcripts with the most parts hit</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="genes-heading" style="display: flex; flex-direction: column; gap: 12px">
+      <h2 id="genes-heading" style="margin: 0; font-size: 20px; font-weight: 600">Genes</h2>
+      <div style="border: 1px solid #d1d9e0; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline">
+          <a href="GeneView.dc.html" style="font-size: 18px; font-weight: 700">LRRN1</a>
+          <span style="font-size: 15px">leucine rich repeat neuronal 1</span>
+          <span style="font-size: 13px; color: #59636e">HGNC:20980 · ENSG00000175928.8</span>
+        </div>
+        <p style="margin: 0; font-size: 14px; line-height: 22px; max-width: 80ch">Predicted to enable signaling receptor activity. Predicted to act upstream of or within positive regulation of synapse assembly. Predicted to be located in membrane. Predicted to be active in plasma membrane. Biomarker of stomach cancer. <span style="color: #59636e">[provided by Alliance of Genome Resources, Jun 2026]</span></p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px">
+          <span><b>Parts hit</b> promoter, UTR, intron, across 15 transcripts</span>
+          <span><b>ClinGen dosage</b> <span style="color: #59636e">not scored</span></span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

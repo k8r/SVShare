@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SVShare report overview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0b5cad}a:hover{color:#08427c}
+th{text-align:left;font-weight:600;font-size:12px;color:#59636e;padding:10px 12px;border-bottom:1px solid #d1d9e0;white-space:nowrap;background:#f6f8fa}
+.sort-button{all:unset;box-sizing:border-box;display:inline-flex;gap:6px;align-items:center;min-height:32px;cursor:pointer;color:inherit;font:inherit}
+.sort-button:hover{color:#1f2328}
+.sort-button:focus-visible{outline:2px solid #0b5cad;outline-offset:2px;border-radius:4px}
+th[aria-sort] .sort-button{color:#1f2328}
+.sort-arrow{display:inline-block;min-width:14px;font-size:10px}
+.chip-wrap{position:relative;display:inline-block}
+.chip{display:inline-flex;gap:6px;align-items:center;min-height:32px;padding:4px 8px 4px 12px;border-radius:999px;background:#f6f8fa;border:1px solid #d1d9e0;font:inherit;font-size:13px;color:#1f2328;cursor:pointer}
+.chip:hover,.chip[aria-expanded=true]{background:#ffffff;border-color:#0b5cad}
+.chip:focus-visible,.tool:focus-visible,.tip a:focus-visible{outline:2px solid #0b5cad;outline-offset:2px}
+.chip-info{width:16px;height:16px;border-radius:50%;border:1px solid #59636e;color:#59636e;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-style:italic;font-family:Georgia,serif}
+.tip{position:absolute;z-index:10;top:calc(100% + 8px);left:0;width:340px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:14px 16px;border:1px solid #d1d9e0;border-radius:10px;background:#ffffff;box-shadow:0 8px 24px rgba(31,35,40,.14);display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:21px}
+.tip[hidden]{display:none}
+.tip-tools{display:flex;flex-wrap:wrap;gap:6px}
+.tool{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;background:#ddf4ff;color:#0b5cad;font-size:13px;font-weight:600;text-decoration:none}
+.tool:hover{background:#b6e3ff;color:#08427c}
+.details-col{position:sticky;right:0;background:#ffffff;box-shadow:-1px 0 0 #e6eaef}
+th.details-col{background:#f6f8fa}
+.details-button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid #0b5cad;border-radius:8px;background:#ffffff;color:#0b5cad;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.details-button:hover{background:#0b5cad;color:#ffffff}
+.details-button:focus-visible{outline:2px solid #0b5cad;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:#f6f8fa}
+tbody tr:hover .details-button{background:#0b5cad;color:#ffffff}
+td{padding:12px;border-bottom:1px solid #e6eaef;vertical-align:top;font-size:14px}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1f2328; background: #ffffff; min-height: 100vh">
+  <main style="max-width: 1280px; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 28px">
+    <section style="display: flex; flex-direction: column; gap: 6px">
+      <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700">450 SVs pass the filters</h1>
+      <p style="margin: 0; font-size: 15px; color: #59636e">2 samples: E01.merged, K01.merged · hg38 · K01_E01_v3/svshare.db · made 20 Nov 2026</p>
+    </section>
+
+    <section aria-labelledby="filters-heading" style="border: 1px solid #d1d9e0; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; justify-content: space-between">
+        <h2 id="filters-heading" style="margin: 0; font-size: 16px; font-weight: 600">Filters this report was made with</h2>
+        <a href="Methods.dc.html" style="font-size: 13px">How this report was made →</a>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <span class="chip-wrap"><button type="button" class="chip" aria-expanded="false" aria-controls="tip-caller-support"><b>Caller support</b> both<span class="chip-info" aria-hidden="true">i</span></button><span id="tip-caller-support" class="tip" role="region" aria-label="Caller support" hidden><span class="tip-text">Both Sniffles2 and cuteSV had to call the SV in a sample for that sample to count. Jasmine decided which calls were the same SV.</span><span class="tip-tools"><a class="tool" href="https://github.com/fritzsedlazeck/Sniffles" target="_blank" rel="noopener">Sniffles2<span aria-hidden="true"> ↗</span></a><a class="tool" href="https://github.com/tjiangHIT/cuteSV" target="_blank" rel="noopener">cuteSV<span aria-hidden="true"> ↗</span></a><a class="tool" href="https://github.com/mkirsche/Jasmine" target="_blank" rel="noopener">Jasmine<span aria-hidden="true"> ↗</span></a></span></span></span>
+        <span class="chip-wrap"><button type="button" class="chip" aria-expanded="false" aria-controls="tip-min-samples"><b>Min samples</b> 2<span class="chip-info" aria-hidden="true">i</span></button><span id="tip-min-samples" class="tip" role="region" aria-label="Min samples" hidden><span class="tip-text">The SV had to be called in at least 2 samples, counting only samples that meet the caller support.</span></span></span>
+        <span class="chip-wrap"><button type="button" class="chip" aria-expanded="false" aria-controls="tip-max-frequency"><b>Max frequency</b> 1%<span class="chip-info" aria-hidden="true">i</span></button><span id="tip-max-frequency" class="tip" role="region" aria-label="Max frequency" hidden><span class="tip-text">The SV had to have an allele frequency of 1% or less in both gnomAD and CoLoRSdb, or not be found in them.</span><span class="tip-tools"><a class="tool" href="https://gnomad.broadinstitute.org/" target="_blank" rel="noopener">gnomAD<span aria-hidden="true"> ↗</span></a><a class="tool" href="https://colorsdb.org/" target="_blank" rel="noopener">CoLoRSdb<span aria-hidden="true"> ↗</span></a></span></span></span>
+        <span class="chip-wrap"><button type="button" class="chip" aria-expanded="false" aria-controls="tip-sv-type"><b>SV type</b> any<span class="chip-info" aria-hidden="true">i</span></button><span id="tip-sv-type" class="tip" role="region" aria-label="SV type" hidden><span class="tip-text">SVs of every type were kept: deletions, duplications, insertions, inversions and breakends.</span></span></span>
+        <span class="chip-wrap"><button type="button" class="chip" aria-expanded="false" aria-controls="tip-genes"><b>Genes</b> any<span class="chip-info" aria-hidden="true">i</span></button><span id="tip-genes" class="tip" role="region" aria-label="Genes" hidden><span class="tip-text">SVs weren’t limited to a list of genes.</span></span></span>
+        <span class="chip-wrap"><button type="button" class="chip" aria-expanded="false" aria-controls="tip-overlaps-any-gene"><b>Overlaps any gene</b> yes<span class="chip-info" aria-hidden="true">i</span></button><span id="tip-overlaps-any-gene" class="tip" role="region" aria-label="Overlaps any gene" hidden><span class="tip-text">The SV had to overlap the promoter, an exon or an intron of at least one gene in GENCODE. SVs that are only near a gene were left out.</span><span class="tip-tools"><a class="tool" href="https://www.gencodegenes.org/human/" target="_blank" rel="noopener">GENCODE<span aria-hidden="true"> ↗</span></a></span></span></span>
+        <span class="chip-wrap"><button type="button" class="chip" aria-expanded="false" aria-controls="tip-near-reference-gap"><b>Near reference gap</b> excluded<span class="chip-info" aria-hidden="true">i</span></button><span id="tip-near-reference-gap" class="tip" role="region" aria-label="Near reference gap" hidden><span class="tip-text">SVs within 1,000 bp of a gap in the reference, a run of N’s, were left out, because they’re usually artifacts.</span></span></span>
+      </div>
+    </section>
+
+    <section aria-label="Summary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+      <div style="border: 1px solid #d1d9e0; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+        <h3 style="margin: 0; font-size: 14px; font-weight: 600; color: #59636e">By type</h3>
+        <div style="display: grid; grid-template-columns: 44px 1fr 40px; gap: 6px 10px; align-items: center; font-size: 13px">
+          <span>INS</span><span style="height: 10px; background: #59636e; border-radius: 2px; width: 100%"></span><span style="text-align: right">258</span>
+          <span>DEL</span><span style="height: 10px; background: #59636e; border-radius: 2px; width: 71%"></span><span style="text-align: right">183</span>
+          <span>DUP</span><span style="height: 10px; background: #59636e; border-radius: 2px; width: 3%"></span><span style="text-align: right">6</span>
+          <span>INV</span><span style="height: 10px; background: #59636e; border-radius: 2px; width: 2%"></span><span style="text-align: right">2</span>
+          <span>BND</span><span style="height: 10px; background: #59636e; border-radius: 2px; width: 1%"></span><span style="text-align: right">1</span>
+        </div>
+      </div>
+      <div style="border: 1px solid #d1d9e0; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+        <h3 style="margin: 0; font-size: 14px; font-weight: 600; color: #59636e">Parts of genes hit</h3>
+        <div style="display: grid; grid-template-columns: 72px 1fr 40px; gap: 6px 10px; align-items: center; font-size: 13px">
+          <span>exon</span><span style="height: 10px; background: #1f2328; border-radius: 2px; width: 6%"></span><span style="text-align: right">26</span>
+          <span>promoter</span><span style="height: 10px; background: #59636e; border-radius: 2px; width: 13%"></span><span style="text-align: right">55</span>
+          <span>intron</span><span style="height: 10px; background: #aeb6bf; border-radius: 2px; width: 100%"></span><span style="text-align: right">425</span>
+        </div>
+        <p style="margin: 0; font-size: 12px; color: #59636e">An SV can hit more than one kind</p>
+      </div>
+      <div style="border: 1px solid #d1d9e0; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
+        <h3 style="margin: 0; font-size: 14px; font-weight: 600; color: #59636e">In a dosage-sensitive gene</h3>
+        <div style="display: flex; flex-direction: column; gap: 4px; font-size: 14px">
+          <span><b>11</b> sufficient evidence</span>
+          <span><b>2</b> some evidence</span>
+        </div>
+        <p style="margin: 0; font-size: 12px; color: #59636e"><a href="https://clinicalgenome.org/curation-activities/dosage-sensitivity/" target="_blank" rel="noopener">By ClinGen’s haploinsufficiency or triplosensitivity score<span aria-hidden="true"> ↗</span></a></p>
+      </div>
+      <div style="border: 1px solid #d1d9e0; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
+        <h3 style="margin: 0; font-size: 14px; font-weight: 600; color: #59636e">Found in a population dataset</h3>
+        <div style="display: flex; flex-direction: column; gap: 4px; font-size: 14px">
+          <span><b>84</b> in <a href="https://gnomad.broadinstitute.org/" target="_blank" rel="noopener">gnomAD<span aria-hidden="true"> ↗</span></a></span>
+          <span><b>128</b> in <a href="https://colorsdb.org/" target="_blank" rel="noopener">CoLoRSdb<span aria-hidden="true"> ↗</span></a></span>
+          <span><b>270</b> in neither</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="table-heading" style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between">
+        <h2 id="table-heading" style="margin: 0; font-size: 20px; font-weight: 600">SVs</h2>
+        <span id="sort-status" aria-live="polite" style="font-size: 13px; color: #59636e">In genome order</span>
+      </div>
+
+      <div style="overflow-x: auto; border: 1px solid #d1d9e0; border-radius: 12px">
+        <table style="border-collapse: collapse; width: 100%; min-width: 1280px">
+          <thead>
+            <tr>
+              <th aria-sort="ascending"><button type="button" class="sort-button" data-sort-key="order" data-sort-kind="number" data-sort-label="Location">Location<span class="sort-arrow" aria-hidden="true">▲</span></button></th>
+              <th><button type="button" class="sort-button" data-sort-key="gene" data-sort-kind="text" data-sort-label="Genes and parts hit">Genes and parts hit<span class="sort-arrow" aria-hidden="true"></span></button></th>
+              <th><button type="button" class="sort-button" data-sort-key="summary" data-sort-kind="text" data-sort-label="Summary">Summary<span class="sort-arrow" aria-hidden="true"></span></button></th>
+              <th><button type="button" class="sort-button" data-sort-key="type" data-sort-kind="text" data-sort-label="Type">Type<span class="sort-arrow" aria-hidden="true"></span></button></th>
+              <th><button type="button" class="sort-button" data-sort-key="size" data-sort-kind="number" data-sort-label="Size">Size<span class="sort-arrow" aria-hidden="true"></span></button></th>
+              <th><button type="button" class="sort-button" data-sort-key="gnomad" data-sort-kind="number" data-sort-label="gnomAD">gnomAD<span class="sort-arrow" aria-hidden="true"></span></button></th>
+              <th><button type="button" class="sort-button" data-sort-key="colorsdb" data-sort-kind="number" data-sort-label="CoLoRSdb">CoLoRSdb<span class="sort-arrow" aria-hidden="true"></span></button></th>
+              <th><button type="button" class="sort-button" data-sort-key="dosage" data-sort-kind="number" data-sort-label="Dosage">Dosage<span class="sort-arrow" aria-hidden="true"></span></button></th>
+              <th><button type="button" class="sort-button" data-sort-key="samples" data-sort-kind="text" data-sort-label="Samples">Samples<span class="sort-arrow" aria-hidden="true"></span></button></th>
+              <th><button type="button" class="sort-button" data-sort-key="support" data-sort-kind="number" data-sort-label="Weakest support">Weakest support<span class="sort-arrow" aria-hidden="true"></span></button></th>
+              <th class="details-col"><span class="sr-only">Details</span></th>
+            </tr>
+          </thead>
+          <tbody id="sv-rows">
+            <tr data-order="13" data-gene="NBPF10" data-summary="exon, intron" data-type="DEL" data-size="6296" data-gnomad="" data-colorsdb="" data-dosage="" data-samples="E01 0/1 · K01 0/1" data-support="3">
+              <td style="white-space: nowrap">chr1:146,136,989–146,143,285</td>
+              <td><a href="GeneView.dc.html" style="font-weight: 600">NBPF10</a> <span style="color: #59636e; font-size: 13px">CDS, intron</span></td>
+              <td><span style="display: inline-flex; gap: 4px; flex-wrap: wrap"><span style="padding: 2px 8px; border-radius: 4px; background: #1f2328; color: #ffffff; font-size: 12px">exon</span><span style="padding: 2px 8px; border-radius: 4px; background: #e6eaef; color: #1f2328; font-size: 12px">intron</span></span></td>
+              <td>DEL</td>
+              <td>6.3 kb</td>
+              <td style="color: #59636e">not found</td>
+              <td style="color: #59636e">not found</td>
+              <td style="color: #59636e">—</td>
+              <td style="white-space: nowrap">E01 0/1 · K01 0/1</td>
+              <td>3</td>
+              <td class="details-col" style="vertical-align: middle"><a class="details-button" href="SVDetail.dc.html" aria-label="Details for the SV at chr1:146,136,989–146,143,285">Details<span aria-hidden="true">→</span></a></td>
+            </tr>
+            <tr data-order="70" data-gene="LRRN1" data-summary="exon, intron, promoter" data-type="DEL" data-size="76" data-gnomad="0.0045" data-colorsdb="" data-dosage="" data-samples="E01 0/1 · K01 0/1" data-support="3">
+              <td style="white-space: nowrap">chr3:3,800,589–3,800,665</td>
+              <td><a href="GeneView.dc.html" style="font-weight: 600">LRRN1</a> <span style="color: #59636e; font-size: 13px">promoter, UTR, intron</span></td>
+              <td><span style="display: inline-flex; gap: 4px; flex-wrap: wrap"><span style="padding: 2px 8px; border-radius: 4px; background: #1f2328; color: #ffffff; font-size: 12px">exon</span><span style="padding: 2px 8px; border-radius: 4px; background: #e6eaef; color: #1f2328; font-size: 12px">intron</span><span style="padding: 2px 8px; border-radius: 4px; background: #59636e; color: #ffffff; font-size: 12px">promoter</span></span></td>
+              <td>DEL</td>
+              <td>76 bp</td>
+              <td>0.45%</td>
+              <td style="color: #59636e">not found</td>
+              <td style="color: #59636e">—</td>
+              <td style="white-space: nowrap">E01 0/1 · K01 0/1</td>
+              <td>3</td>
+              <td class="details-col" style="vertical-align: middle"><a class="details-button" href="SVDetail.dc.html" aria-label="Details for the SV at chr3:3,800,589–3,800,665">Details<span aria-hidden="true">→</span></a></td>
+            </tr>
+            <tr data-order="104" data-gene="FAM149A" data-summary="exon" data-type="DEL" data-size="1990" data-gnomad="" data-colorsdb="" data-dosage="" data-samples="E01 1/1 · K01 1/1" data-support="7">
+              <td style="white-space: nowrap">chr4:186,173,611–186,175,601</td>
+              <td><a href="GeneView.dc.html" style="font-weight: 600">FAM149A</a> <span style="color: #59636e; font-size: 13px">UTR</span></td>
+              <td><span style="padding: 2px 8px; border-radius: 4px; background: #1f2328; color: #ffffff; font-size: 12px">exon</span></td>
+              <td>DEL</td>
+              <td>2.0 kb</td>
+              <td style="color: #59636e">not found</td>
+              <td style="color: #59636e">not found</td>
+              <td style="color: #59636e">—</td>
+              <td style="white-space: nowrap">E01 1/1 · K01 1/1</td>
+              <td>7</td>
+              <td class="details-col" style="vertical-align: middle"><a class="details-button" href="SVDetail.dc.html" aria-label="Details for the SV at chr4:186,173,611–186,175,601">Details<span aria-hidden="true">→</span></a></td>
+            </tr>
+            <tr data-order="130" data-gene="CLPS" data-summary="exon, intron, promoter" data-type="DUP" data-size="12228" data-gnomad="" data-colorsdb="" data-dosage="" data-samples="E01 0/1 · K01 0/1" data-support="4">
+              <td style="white-space: nowrap">chr6:35,786,783–35,799,011</td>
+              <td><span style="display: flex; flex-direction: column; gap: 2px"><span><a href="GeneView.dc.html" style="font-weight: 600">CLPS</a> <span style="color: #59636e; font-size: 13px">promoter, UTR, start codon, CDS, stop codon, intron</span></span><span><a href="GeneView.dc.html" style="font-weight: 600">CLPSL1</a> <span style="color: #59636e; font-size: 13px">UTR, CDS, stop codon, intron</span></span><span><a href="GeneView.dc.html" style="font-weight: 600">LHFPL5</a> <span style="color: #59636e; font-size: 13px">promoter, UTR, intron</span></span></span></td>
+              <td><span style="display: inline-flex; gap: 4px; flex-wrap: wrap"><span style="padding: 2px 8px; border-radius: 4px; background: #1f2328; color: #ffffff; font-size: 12px">exon</span><span style="padding: 2px 8px; border-radius: 4px; background: #e6eaef; color: #1f2328; font-size: 12px">intron</span><span style="padding: 2px 8px; border-radius: 4px; background: #59636e; color: #ffffff; font-size: 12px">promoter</span></span></td>
+              <td>DUP</td>
+              <td>12.2 kb</td>
+              <td style="color: #59636e">not found</td>
+              <td style="color: #59636e">not found</td>
+              <td style="color: #59636e">—</td>
+              <td style="white-space: nowrap">E01 0/1 · K01 0/1</td>
+              <td>4</td>
+              <td class="details-col" style="vertical-align: middle"><a class="details-button" href="SVDetail.dc.html" aria-label="Details for the SV at chr6:35,786,783–35,799,011">Details<span aria-hidden="true">→</span></a></td>
+            </tr>
+            <tr data-order="166" data-gene="MUC12" data-summary="exon, intron" data-type="INS" data-size="1800" data-gnomad="" data-colorsdb="0.006" data-dosage="" data-samples="E01 0/1 · K01 0/1" data-support="8">
+              <td style="white-space: nowrap">chr7:100,997,804</td>
+              <td><a href="GeneView.dc.html" style="font-weight: 600">MUC12</a> <span style="color: #59636e; font-size: 13px">CDS, intron</span></td>
+              <td><span style="display: inline-flex; gap: 4px; flex-wrap: wrap"><span style="padding: 2px 8px; border-radius: 4px; background: #1f2328; color: #ffffff; font-size: 12px">exon</span><span style="padding: 2px 8px; border-radius: 4px; background: #e6eaef; color: #1f2328; font-size: 12px">intron</span></span></td>
+              <td>INS</td>
+              <td>1.8 kb</td>
+              <td style="color: #59636e">not found</td>
+              <td>0.60%</td>
+              <td style="color: #59636e">—</td>
+              <td style="white-space: nowrap">E01 0/1 · K01 0/1</td>
+              <td>8</td>
+              <td class="details-col" style="vertical-align: middle"><a class="details-button" href="SVDetail.dc.html" aria-label="Details for the SV at chr7:100,997,804">Details<span aria-hidden="true">→</span></a></td>
+            </tr>
+            <tr data-order="260" data-gene="TNNT3" data-summary="exon, intron, promoter" data-type="INV" data-size="45816" data-gnomad="" data-colorsdb="" data-dosage="" data-samples="E01 0/1, 1/1 · K01 0/1, 1/1" data-support="3">
+              <td style="white-space: nowrap">chr11:1,894,042–1,939,858</td>
+              <td><span style="display: flex; flex-direction: column; gap: 2px"><span><a href="GeneView.dc.html" style="font-weight: 600">TNNT3</a> <span style="color: #59636e; font-size: 13px">promoter, UTR, start codon, CDS, stop codon, intron</span></span><span><a href="GeneView.dc.html" style="font-weight: 600">PRR33</a> <span style="color: #59636e; font-size: 13px">promoter, UTR, intron</span></span><a href="SVDetail.dc.html" style="font-size: 13px">+2 more genes</a></span></td>
+              <td><span style="display: inline-flex; gap: 4px; flex-wrap: wrap"><span style="padding: 2px 8px; border-radius: 4px; background: #1f2328; color: #ffffff; font-size: 12px">exon</span><span style="padding: 2px 8px; border-radius: 4px; background: #e6eaef; color: #1f2328; font-size: 12px">intron</span><span style="padding: 2px 8px; border-radius: 4px; background: #59636e; color: #ffffff; font-size: 12px">promoter</span></span></td>
+              <td>INV</td>
+              <td>45.8 kb</td>
+              <td style="color: #59636e">not found</td>
+              <td style="color: #59636e">not found</td>
+              <td style="color: #59636e">—</td>
+              <td style="white-space: nowrap">E01 0/1, 1/1 · K01 0/1, 1/1</td>
+              <td>3</td>
+              <td class="details-col" style="vertical-align: middle"><a class="details-button" href="SVDetail.dc.html" aria-label="Details for the SV at chr11:1,894,042–1,939,858">Details<span aria-hidden="true">→</span></a></td>
+            </tr>
+            <tr data-order="365" data-gene="RAD51C" data-summary="intron" data-type="INS" data-size="216" data-gnomad="" data-colorsdb="0.0018" data-dosage="3" data-samples="E01 1/1 · K01 0/1" data-support="4">
+              <td style="white-space: nowrap">chr17:58,726,417</td>
+              <td><a href="GeneView.dc.html" style="font-weight: 600">RAD51C</a> <span style="color: #59636e; font-size: 13px">intron</span></td>
+              <td><span style="padding: 2px 8px; border-radius: 4px; background: #e6eaef; color: #1f2328; font-size: 12px">intron</span></td>
+              <td>INS</td>
+              <td>216 bp</td>
+              <td style="color: #59636e">not found</td>
+              <td>0.18%</td>
+              <td style="white-space: nowrap"><span style="padding: 2px 8px; border-radius: 4px; border: 1px solid #1f2328; font-size: 12px; font-weight: 600">HI 3</span> <span style="padding: 2px 8px; border-radius: 4px; border: 1px solid #aeb6bf; font-size: 12px">TS 0</span></td>
+              <td style="white-space: nowrap">E01 1/1 · K01 0/1</td>
+              <td>4</td>
+              <td class="details-col" style="vertical-align: middle"><a class="details-button" href="SVDetail.dc.html" aria-label="Details for the SV at chr17:58,726,417">Details<span aria-hidden="true">→</span></a></td>
+            </tr>
+            <tr data-order="447" data-gene="SPANXB1" data-summary="exon, intron, promoter" data-type="DUP" data-size="11996" data-gnomad="" data-colorsdb="" data-dosage="" data-samples="E01 0/1 · K01 0/1" data-support="8">
+              <td style="white-space: nowrap">chrX:141,000,595–141,012,591</td>
+              <td><a href="GeneView.dc.html" style="font-weight: 600">SPANXB1</a> <span style="color: #59636e; font-size: 13px">promoter, UTR, start codon, CDS, stop codon, intron</span></td>
+              <td><span style="display: inline-flex; gap: 4px; flex-wrap: wrap"><span style="padding: 2px 8px; border-radius: 4px; background: #1f2328; color: #ffffff; font-size: 12px">exon</span><span style="padding: 2px 8px; border-radius: 4px; background: #e6eaef; color: #1f2328; font-size: 12px">intron</span><span style="padding: 2px 8px; border-radius: 4px; background: #59636e; color: #ffffff; font-size: 12px">promoter</span></span></td>
+              <td>DUP</td>
+              <td>12.0 kb</td>
+              <td style="color: #59636e">not found</td>
+              <td style="color: #59636e">not found</td>
+              <td style="color: #59636e">—</td>
+              <td style="white-space: nowrap">E01 0/1 · K01 0/1</td>
+              <td>8</td>
+              <td class="details-col" style="vertical-align: middle"><a class="details-button" href="SVDetail.dc.html" aria-label="Details for the SV at chrX:141,000,595–141,012,591">Details<span aria-hidden="true">→</span></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <nav aria-label="Pages" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-size: 14px; color: #59636e">
+        <span>8 sample rows of 450</span>
+        <span style="display: flex; gap: 8px">
+          <a aria-disabled="true" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid #e6eaef; border-radius: 8px; text-decoration: none; color: #aeb6bf; cursor: default">Previous</a>
+          <a aria-disabled="true" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid #e6eaef; border-radius: 8px; text-decoration: none; color: #aeb6bf; cursor: default">Next</a>
+        </span>
+      </nav>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script>
+// Open an SV's details when its row is clicked, unless the click was on a link or
+// button in the row, or finished selecting text in it.
+document.addEventListener("click", function (event) {
+  if (event.target.closest("a, button")) {
+    return;
+  }
+  const row = event.target.closest("tbody tr");
+  const details = row ? row.querySelector(".details-button") : null;
+  if (!details) {
+    return;
+  }
+  const selection = window.getSelection();
+  if (selection && !selection.isCollapsed && row.contains(selection.anchorNode)) {
+    return;
+  }
+  details.click();
+});
+</script>
+<script>
+// Open a filter's explanation when its chip is clicked or tapped, closing any
+// other. Clicking the chip again, clicking elsewhere, or pressing Escape closes it.
+function closeTips(except) {
+  for (const chip of document.querySelectorAll(".chip[aria-expanded=true]")) {
+    if (chip === except) {
+      continue;
+    }
+    chip.setAttribute("aria-expanded", "false");
+    document.getElementById(chip.getAttribute("aria-controls")).hidden = true;
+  }
+}
+
+document.addEventListener("click", function (event) {
+  if (event.target.closest(".tip")) {
+    return;
+  }
+  const chip = event.target.closest(".chip");
+  closeTips(chip);
+  if (!chip) {
+    return;
+  }
+  const open = chip.getAttribute("aria-expanded") !== "true";
+  const tip = document.getElementById(chip.getAttribute("aria-controls"));
+  chip.setAttribute("aria-expanded", String(open));
+  tip.hidden = !open;
+  // Shift the explanation left if it would run past the right edge of the window.
+  tip.style.left = "0px";
+  if (open) {
+    const overflow = tip.getBoundingClientRect().right - (document.documentElement.clientWidth - 16);
+    if (overflow > 0) {
+      tip.style.left = -overflow + "px";
+    }
+  }
+});
+
+document.addEventListener("keydown", function (event) {
+  if (event.key !== "Escape") {
+    return;
+  }
+  const open = document.querySelector(".chip[aria-expanded=true]");
+  closeTips(null);
+  if (open) {
+    open.focus();
+  }
+});
+</script>
+<script>
+// Sort the SV table by the header clicked. Clicking the same header again reverses
+// it. Rows with no value always go last, and ties keep genome order, which is also
+// the order the table starts in.
+let sort = { key: "order", kind: "number", label: "Location", ascending: true };
+
+function compareRows(a, b) {
+  const valueA = a.dataset[sort.key];
+  const valueB = b.dataset[sort.key];
+  const order = Number(a.dataset.order) - Number(b.dataset.order);
+  if (!valueA && !valueB) {
+    return order;
+  }
+  if (!valueA) {
+    return 1;
+  }
+  if (!valueB) {
+    return -1;
+  }
+  let result;
+  if (sort.kind === "number") {
+    result = Number(valueA) - Number(valueB);
+  } else {
+    result = valueA.localeCompare(valueB);
+  }
+  if (!sort.ascending) {
+    result = -result;
+  }
+  return result || order;
+}
+
+function describeSort() {
+  if (sort.key === "order") {
+    return sort.ascending ? "In genome order" : "In reverse genome order";
+  }
+  let direction;
+  if (sort.kind === "number") {
+    direction = sort.ascending ? "smallest first" : "largest first";
+  } else {
+    direction = sort.ascending ? "A to Z" : "Z to A";
+  }
+  return "Sorted by " + sort.label + ", " + direction;
+}
+
+document.addEventListener("click", function (event) {
+  const button = event.target.closest(".sort-button");
+  if (!button) {
+    return;
+  }
+  const table = button.closest("table");
+  const tbody = table.querySelector("tbody");
+  if (button.dataset.sortKey === sort.key) {
+    sort.ascending = !sort.ascending;
+  } else {
+    sort = { key: button.dataset.sortKey, kind: button.dataset.sortKind, label: button.dataset.sortLabel, ascending: true };
+  }
+
+  const rows = Array.from(tbody.querySelectorAll("tr"));
+  rows.sort(compareRows);
+  for (const row of rows) {
+    tbody.appendChild(row);
+  }
+
+  for (const other of table.querySelectorAll(".sort-button")) {
+    other.closest("th").removeAttribute("aria-sort");
+    other.querySelector(".sort-arrow").textContent = "";
+  }
+  button.closest("th").setAttribute("aria-sort", sort.ascending ? "ascending" : "descending");
+  button.querySelector(".sort-arrow").textContent = sort.ascending ? "▲" : "▼";
+  document.getElementById("sort-status").textContent = describeSort();
+});
+</script>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
