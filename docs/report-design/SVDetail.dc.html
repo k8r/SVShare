@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#ffffff}
-a{color:#0b5cad}a:hover{color:#08427c}
+a{color:#0074b5}a:hover{color:#005a8c}
 th{text-align:left;font-weight:600;font-size:12px;color:#59636e;padding:10px 12px;border-bottom:1px solid #d1d9e0;white-space:nowrap;background:#f6f8fa}
 td{padding:10px 12px;border-bottom:1px solid #e6eaef;vertical-align:top;font-size:14px}
 .summary{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:10px 24px;padding:20px;border:1px solid #d1d9e0;border-radius:12px;align-items:baseline}
@@ -21,11 +21,11 @@ td{padding:10px 12px;border-bottom:1px solid #e6eaef;vertical-align:top;font-siz
 @media (max-width:640px){.summary{grid-template-columns:1fr;gap:2px}.summary dd{margin-bottom:10px}}
 .placeholder{border:1px dashed #aeb6bf;border-radius:8px;padding:10px 12px;font-size:13px;color:#59636e;background:#fbfcfd}
 .placeholder-tag{display:inline-block;padding:1px 6px;margin-right:6px;border-radius:4px;background:#e6eaef;color:#1f2328;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-.sequence{margin:0;padding:16px;border:1px solid #d1d9e0;border-radius:12px;overflow-x:auto;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;line-height:26px;letter-spacing:.02em}
-.seq-pos{display:inline-block;width:96px;color:#59636e;user-select:none}
-.del{display:inline-block;background:#fde7d6;outline:1px solid #c2410c;text-decoration:line-through;text-decoration-color:#c2410c}
-.rep-a{display:inline-block;box-shadow:inset 0 -3px 0 #8250df}
-.rep-b{display:inline-block;box-shadow:inset 0 -3px 0 #c297ff}
+.sequence{margin:0;padding:16px;border:1px solid #d1d9e0;border-radius:12px;overflow-x:auto;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;line-height:48px;letter-spacing:.02em}
+.seq-pos{display:inline-block;width:120px;color:#59636e;user-select:none}
+.seq{display:inline-block;line-height:20px;padding-bottom:14px;vertical-align:top}
+.seq-end{display:inline-block;line-height:20px;margin:0 8px 0 -28px;width:20px;color:#59636e;user-select:none}
+.swatch{display:inline-block;width:18px}
 .plain-button{min-height:44px;padding:0 16px;border:1px solid #d1d9e0;border-radius:8px;background:#ffffff;font:inherit;font-size:14px;font-weight:500;color:#1f2328}
 </style>
 </helmet>
@@ -44,12 +44,9 @@ td{padding:10px 12px;border-bottom:1px solid #e6eaef;vertical-align:top;font-siz
         <dt>Parts hit</dt><dd><span style="display: inline-flex; gap: 6px; flex-wrap: wrap"><span style="padding: 2px 8px; border-radius: 4px; background: #59636e; color: #ffffff; font-size: 12px">promoter</span><span style="padding: 2px 8px; border-radius: 4px; background: #1f2328; color: #ffffff; font-size: 12px">UTR</span><span style="padding: 2px 8px; border-radius: 4px; background: #e6eaef; color: #1f2328; font-size: 12px">intron</span></span></dd>
         <dt>Support</dt><dd>Both callers found it in both samples · in the weakest call, 3 of 7 reads show the deletion</dd>
         <dt>Calls agree</dt><dd>Starts within 56 bp · lengths within 1 bp</dd>
-        <dt>Repeats</dt><dd>Inside a tandem repeat of a 38 bp unit · <a href="#sequence-heading">see the sequence</a></dd>
-        <dt>How common</dt><dd><a href="https://gnomad.broadinstitute.org/" target="_blank" rel="noopener">gnomAD<span aria-hidden="true"> ↗</span></a> 0.45% (<a href="#">127 bp deletion at 3,800,556</a>) · <a href="https://colorsdb.org/" target="_blank" rel="noopener">CoLoRSdb<span aria-hidden="true"> ↗</span></a> <span style="color: #59636e">not found</span>
-          <div style="margin-top: 4px; font-size: 13px; color: #59636e">CoLoRSdb has other SVs at this repeat: 1-copy deletion 81%, 1-copy insertion 2.9%</div></dd>
-        <dt>Other calls at this repeat</dt><dd>38 bp deletion, 1 copy, in E01 <span style="color: #59636e">(filtered out: one caller)</span></dd>
+        <dt>How common</dt><dd><a href="https://gnomad.broadinstitute.org/" target="_blank" rel="noopener">gnomAD<span aria-hidden="true"> ↗</span></a> 0.45% · <a href="https://colorsdb.org/" target="_blank" rel="noopener">CoLoRSdb<span aria-hidden="true"> ↗</span></a> <span style="color: #59636e">not found</span> · <a href="#population-heading">see below</a></dd>
+        <dt>Other calls nearby</dt><dd>38 bp deletion, 1 copy, in E01 <span style="color: #59636e">(filtered out due to only one caller)</span></dd>
         <dt>Dosage</dt><dd>LRRN1 <span style="color: #59636e">not scored by ClinGen</span></dd>
-        <dt>Reference gap</dt><dd>None nearby</dd>
       </dl>
     </section>
 
@@ -73,47 +70,57 @@ td{padding:10px 12px;border-bottom:1px solid #e6eaef;vertical-align:top;font-siz
     <section aria-labelledby="context-heading" style="display: flex; flex-direction: column; gap: 12px">
       <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between">
         <h2 id="context-heading" style="margin: 0; font-size: 20px; font-weight: 600">Transcripts around the SV</h2>
-        <span style="font-size: 13px; color: #59636e">chr3:3,799,589–3,801,665: the SV plus 1,000 bp on each side · + strand</span>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: #1f2328">
         <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 18px; height: 12px; background: #1f2328; border-radius: 2px"></span>Exon the SV hits</span>
         <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 18px; height: 12px; background: #c3cad2; border-radius: 2px"></span>Exon nearby</span>
         <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 18px; height: 6px; background: #59636e"></span>Promoter</span>
         <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 18px; height: 2px; background: #1f2328"></span>Intron (dark: hit, light: nearby)</span>
-        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 14px; height: 14px; background: #fde7d6; border: 1px solid #c2410c"></span>The SV</span>
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 14px; height: 14px; background: #faece0; border: 1px solid #d55e00"></span>The SV</span>
       </div>
       <div style="overflow-x: auto; border: 1px solid #d1d9e0; border-radius: 12px; padding: 16px 0">
-        <div style="position: relative; width: 1200px; height: 236px">
-          <div aria-hidden="true" style="position: absolute; left: 693px; top: 0px; width: 33px; height: 236px; background: #fde7d6; border-left: 1px solid #c2410c; border-right: 1px solid #c2410c"></div>
+        <div style="position: relative; width: 1200px; height: 260px">
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 52px; width: 433px; height: 208px; background: #f0f2f5"></div>
+          <div aria-hidden="true" style="position: absolute; left: 726px; top: 52px; width: 434px; height: 208px; background: #f0f2f5"></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 4px; width: 433px; height: 14px; border-left: 1px solid #aeb6bf; border-right: 1px solid #aeb6bf; box-sizing: border-box"></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 10px; width: 433px; height: 1px; background: #aeb6bf"></div>
+          <span style="position: absolute; left: 260px; top: 2px; width: 433px; text-align: center; font-size: 11px; line-height: 16px; color: #59636e"><span style="padding: 0 6px; background: #ffffff">1,000 bp</span></span>
+          <div aria-hidden="true" style="position: absolute; left: 726px; top: 4px; width: 434px; height: 14px; border-left: 1px solid #aeb6bf; border-right: 1px solid #aeb6bf; box-sizing: border-box"></div>
+          <div aria-hidden="true" style="position: absolute; left: 726px; top: 10px; width: 434px; height: 1px; background: #aeb6bf"></div>
+          <span style="position: absolute; left: 726px; top: 2px; width: 434px; text-align: center; font-size: 11px; line-height: 16px; color: #59636e"><span style="padding: 0 6px; background: #ffffff">1,000 bp</span></span>
+          <div aria-hidden="true" style="position: absolute; left: 693px; top: 24px; width: 33px; height: 236px; background: #faece0; border-left: 1px solid #d55e00; border-right: 1px solid #d55e00"></div>
 
-          <div style="position: absolute; left: 260px; top: 0px; width: 900px; height: 28px; border-bottom: 1px solid #d1d9e0; font-size: 11px; color: #59636e">
-            <span style="position: absolute; left: 0px; top: 4px">3,799,589</span>
-            <span style="position: absolute; left: 158px; top: 4px">3,800,000</span>
-            <span style="position: absolute; left: 375px; top: 4px">3,800,500</span>
-            <span style="position: absolute; left: 591px; top: 4px">3,801,000</span>
-            <span style="position: absolute; left: 808px; top: 4px">3,801,500</span>
+          <div style="position: absolute; left: 260px; top: 24px; width: 900px; height: 28px; border-bottom: 1px solid #d1d9e0; font-size: 11px; color: #59636e">
+            <span style="position: absolute; left: 0px; top: 28px">3,799,589</span>
+            <span style="position: absolute; left: 158px; top: 28px">3,800,000</span>
+            <span style="position: absolute; left: 375px; top: 28px">3,800,500</span>
+            <span style="position: absolute; left: 591px; top: 28px">3,801,000</span>
+            <span style="position: absolute; left: 808px; top: 28px">3,801,500</span>
           </div>
 
-          <div style="position: absolute; left: 16px; top: 44px; width: 232px; font-size: 13px; line-height: 18px"><b>LRRN1</b> ENST00000319331.4<br><span style="color: #59636e">MANE Select</span></div>
-          <div aria-hidden="true" style="position: absolute; left: 260px; top: 53px; width: 143px; height: 14px; background: #c3cad2; border-radius: 2px"></div>
-          <div aria-hidden="true" style="position: absolute; left: 403px; top: 59px; width: 757px; height: 2px; background: #1f2328"></div>
+          <div style="position: absolute; left: 16px; top: 68px; width: 232px; font-size: 13px; line-height: 18px"><b>LRRN1</b> ENST00000319331.4<br><span style="color: #59636e">MANE Select · + strand</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 77px; width: 143px; height: 14px; background: #c3cad2; border-radius: 2px"></div>
+          <div aria-hidden="true" style="position: absolute; left: 403px; top: 83px; width: 757px; height: 2px; background: #1f2328"></div>
+          <div aria-hidden="true" style="position: absolute; left: 403px; top: 75px; width: 757px; height: 16px; overflow: hidden; white-space: nowrap; font-size: 14px; line-height: 16px; letter-spacing: 16px; color: #1f2328">››››››››››››››››››››››››››››››››</div>
 
-          <div style="position: absolute; left: 16px; top: 104px; width: 232px; font-size: 13px; line-height: 18px">ENST00000934611.2<br><span style="color: #59636e">protein coding</span></div>
-          <div aria-hidden="true" style="position: absolute; left: 260px; top: 116px; width: 461px; height: 8px; background: #59636e"></div>
-          <div aria-hidden="true" style="position: absolute; left: 721px; top: 113px; width: 257px; height: 14px; background: #1f2328; border-radius: 2px"></div>
-          <div aria-hidden="true" style="position: absolute; left: 978px; top: 119px; width: 182px; height: 2px; background: #c3cad2"></div>
+          <div style="position: absolute; left: 16px; top: 128px; width: 232px; font-size: 13px; line-height: 18px">ENST00000934611.2<br><span style="color: #59636e">protein coding · + strand</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 140px; width: 461px; height: 8px; background: #59636e"></div>
+          <div aria-hidden="true" style="position: absolute; left: 721px; top: 137px; width: 257px; height: 14px; background: #1f2328; border-radius: 2px"></div>
+          <div aria-hidden="true" style="position: absolute; left: 978px; top: 143px; width: 182px; height: 2px; background: #c3cad2"></div>
+          <div aria-hidden="true" style="position: absolute; left: 978px; top: 135px; width: 182px; height: 16px; overflow: hidden; white-space: nowrap; font-size: 14px; line-height: 16px; letter-spacing: 16px; color: #c3cad2">››››››››</div>
 
-          <div style="position: absolute; left: 16px; top: 164px; width: 232px; font-size: 13px; line-height: 18px">ENST00000909966.2<br><span style="color: #59636e">protein coding</span></div>
-          <div aria-hidden="true" style="position: absolute; left: 260px; top: 173px; width: 143px; height: 14px; background: #c3cad2; border-radius: 2px"></div>
-          <div aria-hidden="true" style="position: absolute; left: 403px; top: 179px; width: 486px; height: 2px; background: #1f2328"></div>
-          <div aria-hidden="true" style="position: absolute; left: 889px; top: 173px; width: 89px; height: 14px; background: #c3cad2; border-radius: 2px"></div>
-          <div aria-hidden="true" style="position: absolute; left: 978px; top: 179px; width: 182px; height: 2px; background: #c3cad2"></div>
+          <div style="position: absolute; left: 16px; top: 188px; width: 232px; font-size: 13px; line-height: 18px">ENST00000909966.2<br><span style="color: #59636e">protein coding · + strand</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 197px; width: 143px; height: 14px; background: #c3cad2; border-radius: 2px"></div>
+          <div aria-hidden="true" style="position: absolute; left: 403px; top: 203px; width: 486px; height: 2px; background: #1f2328"></div>
+          <div aria-hidden="true" style="position: absolute; left: 403px; top: 195px; width: 486px; height: 16px; overflow: hidden; white-space: nowrap; font-size: 14px; line-height: 16px; letter-spacing: 16px; color: #1f2328">›››››››››››››››››››››</div>
+          <div aria-hidden="true" style="position: absolute; left: 889px; top: 197px; width: 89px; height: 14px; background: #c3cad2; border-radius: 2px"></div>
+          <div aria-hidden="true" style="position: absolute; left: 978px; top: 203px; width: 182px; height: 2px; background: #c3cad2"></div>
+          <div aria-hidden="true" style="position: absolute; left: 978px; top: 195px; width: 182px; height: 16px; overflow: hidden; white-space: nowrap; font-size: 14px; line-height: 16px; letter-spacing: 16px; color: #c3cad2">››››››››</div>
         </div>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
         <button type="button" style="min-height: 44px; padding: 0 16px; border: 1px solid #d1d9e0; border-radius: 8px; background: #ffffff; font: inherit; font-size: 14px; font-weight: 500; color: #1f2328">Show 12 more transcripts</button>
         <button type="button" style="min-height: 44px; padding: 0 16px; border: 1px solid #d1d9e0; border-radius: 8px; background: #ffffff; font: inherit; font-size: 14px; font-weight: 500; color: #1f2328">Show as a table</button>
-        <span style="font-size: 13px; color: #59636e">MANE Select first, then transcripts with the most parts hit</span>
       </div>
     </section>
 
@@ -122,22 +129,59 @@ td{padding:10px 12px;border-bottom:1px solid #e6eaef;vertical-align:top;font-siz
         <h2 id="sequence-heading" style="margin: 0; font-size: 20px; font-weight: 600">Sequence</h2>
         <span style="font-size: 13px; color: #59636e">The deleted bases, with 100 bp of reference on each side</span>
       </div>
-      <div class="placeholder"><span class="placeholder-tag">Placeholder</span> Sequences and repeats aren’t in the database yet. This sequence is from hg38, and the repeat was found by searching it, for this mockup.</div>
-      <p style="margin: 0; font-size: 14px; line-height: 22px">The deletion removes 2 copies of a 38 bp unit from a tandem repeat with 6 copies in the reference (chr3:3,800,532–3,800,759). In a repeat, any 2 neighboring copies could be the deleted ones, so the callers’ start positions differ.</p>
+      <div class="placeholder"><span class="placeholder-tag">Placeholder</span> Sequences and repeats aren’t in the database yet. The sequence is from hg38 and the tandem repeat from UCSC’s Tandem Repeats Finder track. The AluSx is made up to show an interspersed repeat; RepeatMasker has none here.</div>
       <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px">
-        <span style="display: inline-flex; gap: 6px; align-items: center"><span class="del" style="width: 18px; height: 14px"></span>Deleted</span>
-        <span style="display: inline-flex; gap: 6px; align-items: center"><span class="rep-a" style="width: 18px; height: 14px"></span><span class="rep-b" style="width: 18px; height: 14px"></span>Tandem repeat, one shade per copy</span>
-        <span style="display: inline-flex; gap: 6px; align-items: center; color: #59636e"><span style="width: 18px; height: 14px; border: 1px dashed #aeb6bf"></span>Interspersed repeats (Alu, L1, …): not checked for this mockup</span>
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span class="swatch" style="height: 14px; background: #f7dfcc"></span>Deleted</span>
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span class="swatch" style="height: 5px; background: #56b4e9"></span><span class="swatch" style="height: 5px; background: #abdaf4"></span>Tandem repeat: 38 bp unit, 5 copies</span>
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span class="swatch" style="height: 5px; background: #00a171"></span>Interspersed repeat: AluSx (SINE), 298 bp, runs past the window</span>
       </div>
-      <pre class="sequence"><span class="seq-pos">3,800,490</span>TGAAGTCAGAGCCTTGGGAAGGATCTACCGAACTCTCGGCGG<span class="rep-b">TCCACGCGGGGACAGACC</span>
-<span class="seq-pos">3,800,550</span><span class="rep-b">TC</span><span class="rep-a">AGCCCGTGAGCCTTGAGCTCCACGCGGGGACAGACCTC</span><span class="del rep-b">AGCCCGTGAGCCTTGAGCTC</span>
-<span class="seq-pos">3,800,610</span><span class="del rep-b">CACGCGGGGACAGACCTC</span><span class="del rep-a">AGCCCGTGAGCCTTGAGCTCCACGCGGGGACAGACCTC</span><span class="rep-b">AGCC</span>
-<span class="seq-pos">3,800,670</span><span class="rep-b">CGTGAGCCTTGAGCTCCACGCGGGGACAGACCTC</span><span class="rep-a">AGCCCGTGAGCCTTGAGCTCCACGCG</span>
-<span class="seq-pos">3,800,730</span><span class="rep-a">GGGACAGACCTC</span><span class="rep-b">AGCCCGTGAGCCTTGAGC</span>CCAGAA</pre>
+      <pre class="sequence"><span class="seq-pos">3,800,490</span><span class="seq-end">5′</span><span class="seq" style="background: linear-gradient(#00a171,#00a171) 0 28px/100% 5px no-repeat">TGAAGTCAGAGCCTTGGGAAGGATCTACCGAACTCTCGGCGG</span><span class="seq" style="background: linear-gradient(#abdaf4,#abdaf4) 0 21px/100% 5px no-repeat">TCCACGCGGGGACAGACC</span>
+<span class="seq-pos">3,800,550</span><span class="seq" style="background: linear-gradient(#abdaf4,#abdaf4) 0 21px/100% 5px no-repeat">TC</span><span class="seq" style="background: linear-gradient(#56b4e9,#56b4e9) 0 21px/100% 5px no-repeat">AGCCCGTGAGCCTTGAGCTCCACGCGGGGACAGACCTC</span><span class="seq" style="background: linear-gradient(#abdaf4,#abdaf4) 0 21px/100% 5px no-repeat, linear-gradient(#f7dfcc,#f7dfcc) 0 0/100% 20px no-repeat">AGCCCGTGAGCCTTGAGCTC</span>
+<span class="seq-pos">3,800,610</span><span class="seq" style="background: linear-gradient(#abdaf4,#abdaf4) 0 21px/100% 5px no-repeat, linear-gradient(#f7dfcc,#f7dfcc) 0 0/100% 20px no-repeat">CACGCGGGGACAGACCTC</span><span class="seq" style="background: linear-gradient(#56b4e9,#56b4e9) 0 21px/100% 5px no-repeat, linear-gradient(#f7dfcc,#f7dfcc) 0 0/100% 20px no-repeat">AGCCCGTGAGCCTTGAGCTCCACGCGGGGACAGACCTC</span><span class="seq" style="background: linear-gradient(#abdaf4,#abdaf4) 0 21px/100% 5px no-repeat">AGCC</span>
+<span class="seq-pos">3,800,670</span><span class="seq" style="background: linear-gradient(#abdaf4,#abdaf4) 0 21px/100% 5px no-repeat">CGTGAGCCTTGAGCTCCACGCGGGGACAGACCTC</span><span class="seq" style="background: linear-gradient(#56b4e9,#56b4e9) 0 21px/100% 5px no-repeat">AGCCCGTGAGCCTTGAGCTCCACGCG</span>
+<span class="seq-pos">3,800,730</span><span class="seq" style="background: linear-gradient(#56b4e9,#56b4e9) 0 21px/100% 5px no-repeat">GGGACAGACCTC</span><span class="seq" style="background: linear-gradient(#abdaf4,#abdaf4) 0 21px/100% 5px no-repeat">AGCCCGTGAGCCTTGAGC</span><span class="seq">CCAGAA</span><span class="seq-end" style="margin: 0 0 0 6px">3′</span></pre>
       <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
         <button type="button" class="plain-button">Copy the deleted sequence</button>
         <button type="button" class="plain-button">Copy with the flanks</button>
-        <span style="font-size: 13px; color: #59636e">Long sequences are cut short in the middle, but copying gets all of it</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="population-heading" style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between">
+        <h2 id="population-heading" style="margin: 0; font-size: 20px; font-weight: 600">Population datasets</h2>
+        <span style="font-size: 13px; color: #59636e">chr3:3,800,490–3,800,765: the same window as the sequence</span>
+      </div>
+      <div class="placeholder"><span class="placeholder-tag">Placeholder</span> Only the matched records are in the database yet. The others, and the repeat, were looked up for this mockup.</div>
+      <p style="margin: 0; font-size: 14px; line-height: 22px">Most CoLoRSdb chromosomes (81%) have one copy fewer of the repeat than hg38. CoLoRSdb has no 2-copy deletion like this SV.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px">
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 18px; height: 12px; background: #1f2328; border-radius: 2px"></span>Matched record</span>
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 18px; height: 12px; background: #59636e; border-radius: 2px"></span>Other deletion</span>
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 10px solid #1f2328"></span>Insertion point</span>
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 14px; height: 14px; background: #faece0; border: 1px solid #d55e00"></span>The SV</span>
+      </div>
+      <div style="overflow-x: auto; border: 1px solid #d1d9e0; border-radius: 12px; padding: 16px 0">
+        <div style="position: relative; width: 1200px; height: 286px">
+          <div aria-hidden="true" style="position: absolute; left: 586px; top: 0px; width: 248px; height: 286px; background: #faece0; border-left: 1px solid #d55e00; border-right: 1px solid #d55e00"></div>
+          <div style="position: absolute; left: 260px; top: 0px; width: 900px; height: 28px; border-bottom: 1px solid #d1d9e0; font-size: 11px; color: #59636e">
+            <span style="position: absolute; left: 5px; top: 4px">3,800,500</span>
+            <span style="position: absolute; left: 331px; top: 4px">3,800,600</span>
+            <span style="position: absolute; left: 657px; top: 4px">3,800,700</span>
+          </div>
+          <div style="position: absolute; left: 16px; top: 40px; width: 232px; font-size: 13px; line-height: 18px"><b>This SV</b><br><span style="color: #59636e">76 bp deletion</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 586px; top: 44px; width: 248px; height: 14px; background: #d55e00; border-radius: 2px"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 84px; width: 1144px; height: 1px; background: #e6eaef"></div>
+          <div style="position: absolute; left: 16px; top: 98px; width: 232px; font-size: 13px; line-height: 18px"><b>gnomAD</b> 127 bp deletion<br><span style="color: #59636e">0.45% · matched</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 478px; top: 102px; width: 414px; height: 14px; background: #1f2328; border-radius: 2px"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 142px; width: 1144px; height: 1px; background: #e6eaef"></div>
+          <div style="position: absolute; left: 16px; top: 156px; width: 232px; font-size: 13px; line-height: 18px"><b>CoLoRSdb</b> 38 bp deletion<br><span style="color: #59636e">81%</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 397px; top: 160px; width: 124px; height: 14px; background: #59636e; border-radius: 2px"></div>
+          <div style="position: absolute; left: 16px; top: 200px; width: 232px; font-size: 13px; line-height: 18px">38 bp insertion<br><span style="color: #59636e">2.9%</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 391px; top: 202px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 10px solid #1f2328"></div>
+          <div aria-hidden="true" style="position: absolute; left: 396px; top: 212px; width: 2px; height: 6px; background: #1f2328"></div>
+          <div style="position: absolute; left: 16px; top: 244px; width: 232px; font-size: 13px; line-height: 18px">114 bp insertion<br><span style="color: #59636e">0.21%</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 932px; top: 246px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 10px solid #1f2328"></div>
+          <div aria-hidden="true" style="position: absolute; left: 937px; top: 256px; width: 2px; height: 6px; background: #1f2328"></div>
+        </div>
       </div>
     </section>
 
@@ -153,7 +197,7 @@ td{padding:10px 12px;border-bottom:1px solid #e6eaef;vertical-align:top;font-siz
   </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2800}}'>
 class Component extends DCLogic {
   renderVals() {
     return {};
