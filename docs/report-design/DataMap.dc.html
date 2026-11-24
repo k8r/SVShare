@@ -77,16 +77,20 @@ code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;backgr
           <thead><tr><th style="width: 20%">On screen</th><th style="width: 15%">Shown as</th><th style="width: 30%">Source</th><th>Rule or note</th><th style="width: 9%">In the TSV?</th></tr></thead>
           <tbody>
             <tr><td>Heading</td><td>“Deletion of 76 bp in LRRN1”</td><td><code>svs.svtype</code>, <code>svlen</code>, the overlapped genes’ names</td><td>Type in words; genes past two become “3 genes”</td><td>—</td></tr>
-            <tr><td>Starts, Ends on the reference</td><td>Positions</td><td><code>svs.pos</code>, <code>svs.reference_end</code></td><td>The VCF END isn’t shown; it can be a breakend’s mate</td><td><code>pos</code>, <code>end</code></td></tr>
-            <tr><td>How closely the calls agree</td><td>“starts within 56 bp, lengths within 1 bp”</td><td><code>svs.start_spread</code>, <code>svs.length_spread</code></td><td>New to the report</td><td>No</td></tr>
-            <tr><td>How common</td><td>Percent and record ID</td><td><code>svs.gnomad_af</code>, <code>gnomad_id</code>, <code>colorsdb_af</code>, <code>colorsdb_id</code></td><td>gnomAD IDs can link out. CoLoRSdb IDs are SVShare’s own “chrom:pos:type” labels, so no link</td><td>AFs only</td></tr>
-            <tr><td>Reference gap</td><td>Sentence</td><td><code>svs.near_reference_gap</code></td><td>“Not near a gap” when null</td><td><code>near_reference_gap</code></td></tr>
-            <tr><td>Samples and calls</td><td>Table, one row per call</td><td><code>calls.sample</code>, <code>caller</code>, <code>genotype</code>, <code>read_support</code>, <code>reference_support</code>, <code>pos</code>, <code>svlen</code></td><td>“3 of 7” = <code>read_support</code> of <code>read_support + reference_support</code>. Needs <code>sv_calls</code> to also return <code>pos</code> and <code>svlen</code></td><td>Support only</td></tr>
+            <tr><td>Location</td><td>Summary row</td><td><code>svs.chrom</code>, <code>pos</code>, <code>reference_end</code></td><td>The VCF END isn’t shown; it can be a breakend’s mate</td><td><code>chrom</code>, <code>pos</code>, <code>end</code></td></tr>
+            <tr><td>Parts hit, Support, Calls agree</td><td>Summary rows</td><td>Parts: as on the overview. Support: <code>calls</code>. Agreement: <code>svs.start_spread</code>, <code>length_spread</code></td><td>Support says which callers found it in which samples, and how many of the weakest call’s reads show the SV, so it can be judged before the calls table</td><td>Parts and weakest support</td></tr>
+            <tr><td>How common</td><td>Summary row, with links</td><td><code>svs.gnomad_af</code>, <code>gnomad_id</code>, <code>colorsdb_af</code>, <code>colorsdb_id</code></td><td>Each match shows the matched record’s size and position, linking out for gnomAD; those aren’t stored yet. A second line lists the dataset’s other SVs in the same repeat, which needs a repeat source</td><td>AFs only</td></tr>
+            <tr><td>Other calls at this repeat</td><td>Summary row, left out when empty</td><td><code>svs</code> inside the SV’s repeat; <b>repeat not stored</b></td><td>Only SVShare’s own SVs. Ones that pass the filters link to their pages; others are plain text with the filter that dropped them</td><td>No</td></tr>
+            <tr><td>Dosage, Reference gap</td><td>Summary rows</td><td><code>genes</code> scores; <code>svs.near_reference_gap</code></td><td>“None nearby” when the gap field is null</td><td>Scores and <code>near_reference_gap</code></td></tr>
+            <tr><td>Samples and calls</td><td>Table, one row per call</td><td><code>calls.sample</code>, <code>caller</code>, <code>genotype</code>, <code>read_support</code>, <code>reference_support</code>, <code>pos</code>, <code>svlen</code></td><td>“Reads showing the SV”: “3 of 7” = <code>read_support</code> of <code>read_support + reference_support</code>. Needs <code>sv_calls</code> to also return <code>pos</code> and <code>svlen</code></td><td>Support only</td></tr>
             <tr><td>Transcript window</td><td>Ruler, “chr3:3,799,589–3,801,665”</td><td><code>svs.pos</code>, <code>reference_end</code>, with <code>VIEW_MARGIN_FRACTION</code> and <code>MIN_VIEW_MARGIN</code></td><td>Not stored. Worked out with the rule <code>write_sv_windows_bed</code> uses</td><td>No</td></tr>
-            <tr><td>Transcript rows</td><td>Label and track</td><td><code>transcripts.transcript_id</code>, <code>mane_select</code>, <code>transcript_type</code>, <code>strand</code></td><td>MANE Select first, then by parts hit. Three shown, the rest behind “Show N more”</td><td>No</td></tr>
+            <tr><td>Transcript rows</td><td>Label and track</td><td><code>transcripts.transcript_id</code>, <code>mane_select</code>, <code>transcript_type</code>, <code>strand</code></td><td>MANE Select first, then by parts hit. Three shown, the rest behind “Show N more”. With none in the window, one line: “No transcripts within N bp”</td><td>No</td></tr>
             <tr><td>Part blocks</td><td>Exon box, promoter bar, intron line</td><td><code>sv_transcript_parts</code>, both <code>overlaps_sv</code> values: <code>region</code>, <code>number</code>, <code>pos</code>, <code>end_pos</code></td><td>Dark when <code>overlaps_sv = 1</code>, light when nearby. Clipped to the window. The only place the nearby parts appear</td><td>No</td></tr>
+            <tr><td>Repeats</td><td>Summary row</td><td><b>Not stored</b></td><td>Says whether the SV or its flanks are in a tandem or interspersed repeat, and links to the sequence</td><td>No</td></tr>
+            <tr><td>Sequence</td><td>Bases with positions, the SV’s bases marked</td><td><b>Not stored</b></td><td>Insertions: the inserted bases. Deletions, duplications, inversions: the reference bases. Breakends: flanks only. 100 bp of reference on each side. Long ones are cut short in the middle; copying gets all of it</td><td>No</td></tr>
+            <tr><td>Repeat marks</td><td>Shaded copies, legend</td><td><b>Not stored</b></td><td>Tandem repeats, one shade per copy, and interspersed repeats such as Alu and L1, in the SV and its flanks</td><td>No</td></tr>
             <tr><td>“Show as a table”</td><td>Table of parts</td><td>Same as the part blocks</td><td>The same information without the drawing, for screen readers and copying</td><td>No</td></tr>
-            <tr><td>Gene card</td><td>Name, full name, IDs, summary, dosage</td><td><code>transcripts.gene_name</code>, <code>gene_id</code>; <code>genes.hgnc_id</code>, <code>full_name</code>, <code>summary</code>, scores</td><td>The summary is the long-term item “gene summaries in the HTML report”</td><td>Full name and dosage</td></tr>
+            <tr><td>Genes</td><td>One line per gene</td><td><code>transcripts.gene_name</code>; <code>genes.full_name</code> and scores; overlapped parts</td><td>Links to the gene view, which has the summary and IDs</td><td>Names and full names</td></tr>
           </tbody>
         </table>
       </div>
@@ -135,6 +139,8 @@ code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;backgr
             <tr><td>The analyze command</td><td>The <code>commands</code> table has the tools analyze ran, but not the <code>svshare analyze</code> command itself, which has the reference, gnomAD, CoLoRSdb and GENCODE files</td><td>Save it as one more row in <code>commands</code>, or in the run details table</td></tr>
             <tr><td>When analyze ran, and tool versions</td><td>The <code>commands</code> table has each command, but no date or version</td><td>The same run details table</td></tr>
             <tr><td>Inserted or deleted sequence</td><td>Not stored</td><td>The long-term item “store SV sequences”</td></tr>
+            <tr><td>The matched population record’s size and position</td><td><code>svs</code> keeps only the matched record’s ID and AF</td><td>Save its position and length alongside them</td></tr>
+            <tr><td>Repeats in and around the SV</td><td>SVShare has no repeat annotation</td><td>A repeat source, such as RepeatMasker and Tandem Repeats Finder tracks for the reference, or finding tandem repeats in the sequence itself</td></tr>
             <tr><td>A breakend’s mate</td><td>Its chromosome and position are only in the VCF ALT or CHR2</td><td>The long-term idea of storing them as their own fields</td></tr>
           </tbody>
         </table>
@@ -143,7 +149,7 @@ code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;backgr
   </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
 class Component extends DCLogic {
   renderVals() {
     return {};

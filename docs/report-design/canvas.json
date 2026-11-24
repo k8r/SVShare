@@ -6,16 +6,16 @@
   "pages": [],
   "boards": {
     "Main.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 1560, "title": "1 · Report overview", "expand": "fill", "is_interactive": true},
-    "SVDetail.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 1900, "title": "2 · SV detail", "expand": "fill", "is_interactive": true},
+    "SVDetail.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 2300, "title": "2 · SV detail", "expand": "fill", "is_interactive": true},
     "GeneView.dc.html": {"x": 3040, "y": 0, "w": 1440, "h": 1180, "title": "3 · Gene view", "expand": "fill", "is_interactive": true},
     "Methods.dc.html": {"x": 4560, "y": 0, "w": 1440, "h": 2600, "title": "4 · How this report was made", "expand": "fill", "is_interactive": true},
-    "Flow.dc.html": {"x": 0, "y": 2400, "w": 1520, "h": 840, "title": "5 · Interaction flow"},
-    "DataMap.dc.html": {"x": 1600, "y": 2400, "w": 1440, "h": 3000, "title": "6 · Data to display mapping", "expand": "fill"}
+    "Flow.dc.html": {"x": 0, "y": 2800, "w": 1520, "h": 840, "title": "5 · Interaction flow"},
+    "DataMap.dc.html": {"x": 1600, "y": 2800, "w": 1440, "h": 3300, "title": "6 · Data to display mapping", "expand": "fill"}
   },
   "order": ["Main.dc.html", "SVDetail.dc.html", "GeneView.dc.html", "Methods.dc.html", "Flow.dc.html", "DataMap.dc.html"],
   "notes": {
     "wireframes": {"x": 0, "y": -300, "text": "HTML report wireframes", "kind": "title1", "maxW": 6000},
-    "flowmap": {"x": 0, "y": 2100, "text": "Interaction flow and data mapping", "kind": "title1", "maxW": 3040}
+    "flowmap": {"x": 0, "y": 2500, "text": "Interaction flow and data mapping", "kind": "title1", "maxW": 3040}
   },
   "designSystems": []
 }
