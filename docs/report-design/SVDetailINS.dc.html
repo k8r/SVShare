@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SV detail: insertion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0074b5}a:hover{color:#005a8c}
+th{text-align:left;font-weight:600;font-size:12px;color:#59636e;padding:10px 12px;border-bottom:1px solid #d1d9e0;white-space:nowrap;background:#f6f8fa}
+td{padding:10px 12px;border-bottom:1px solid #e6eaef;vertical-align:top;font-size:14px}
+.summary{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:10px 24px;padding:20px;border:1px solid #d1d9e0;border-radius:12px;align-items:baseline}
+.summary dt{font-size:13px;font-weight:600;color:#59636e}
+.summary dd{margin:0;font-size:15px}
+@media (max-width:640px){.summary{grid-template-columns:1fr;gap:2px}.summary dd{margin-bottom:10px}}
+.placeholder{border:1px dashed #aeb6bf;border-radius:8px;padding:10px 12px;font-size:13px;color:#59636e;background:#fbfcfd}
+.placeholder-tag{display:inline-block;padding:1px 6px;margin-right:6px;border-radius:4px;background:#e6eaef;color:#1f2328;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.sequence{margin:0;padding:16px;border:1px solid #d1d9e0;border-radius:12px;overflow-x:auto;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:15px;line-height:68px}
+.seq{display:inline-block;line-height:20px;padding-bottom:28px;vertical-align:top}
+.seq-end{display:inline-block;line-height:20px;vertical-align:top;width:28px;color:#59636e;user-select:none}
+.swatch{display:inline-block;width:18px}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px 24px;font-size:13px}
+.legend-item{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center}
+.legend-swatches{display:inline-flex;gap:4px;align-items:center}
+.tip-wrap{position:relative;display:inline-flex;align-items:center}
+.info-button{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.info-button:focus-visible{outline:2px solid #0074b5;outline-offset:2px;border-radius:4px}
+.chip-info{width:16px;height:16px;border-radius:50%;border:1px solid #59636e;color:#59636e;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-style:italic;font-family:Georgia,serif}
+.info-button:hover .chip-info,.info-button[aria-expanded=true] .chip-info{border-color:#0074b5;color:#0074b5}
+.tip{position:absolute;z-index:10;top:calc(100% + 6px);left:0;width:300px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 14px;border:1px solid #d1d9e0;border-radius:10px;background:#ffffff;box-shadow:0 8px 24px rgba(31,35,40,.14);font-size:13px;line-height:20px;color:#1f2328}
+.tip[hidden]{display:none}
+.b{padding:0 2px;border-radius:2px;cursor:default}
+.b:hover,.b.is-active{outline:1px solid #1f2328}
+#base-tip{position:fixed;z-index:20;padding:4px 8px;border-radius:6px;background:#1f2328;color:#ffffff;font:500 12px/16px Inter,system-ui,sans-serif;white-space:nowrap;pointer-events:none}
+#base-tip[hidden]{display:none}
+.link-button{min-height:24px;padding:0;border:0;background:none;font:inherit;color:#0074b5;text-align:left;cursor:pointer}
+.link-button:hover{color:#005a8c;text-decoration:underline}
+.link-button:focus-visible{outline:2px solid #0074b5;outline-offset:2px;border-radius:4px}
+.plain-button{min-height:44px;padding:0 16px;border:1px solid #d1d9e0;border-radius:8px;background:#ffffff;font:inherit;font-size:14px;font-weight:500;color:#1f2328}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1f2328; background: #ffffff; min-height: 100vh">
+  <main style="max-width: 1280px; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 28px">
+    <section style="display: flex; flex-direction: column; gap: 12px">
+      <nav aria-label="SVs" style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px">
+        <a href="Main.dc.html">← All SVs</a>
+        <span aria-hidden="true" style="color: #aeb6bf">|</span>
+        <a href="#">← Previous SV</a>
+        <a href="#">Next SV →</a>
+      </nav>
+      <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700">Insertion of 216 bp in RAD51C</h1>
+      <dl class="summary">
+        <dt>Location</dt><dd>Between chr17:58,726,417 and 58,726,418</dd>
+        <dt>Parts hit</dt><dd><span style="display: inline-flex; gap: 6px; flex-wrap: wrap"><span style="padding: 2px 8px; border-radius: 4px; background: #e6eaef; color: #1f2328; font-size: 12px">intron</span></span></dd>
+        <dt>Support</dt><dd>Both callers found it in both samples · in the weakest call, 4 of 7 reads show the insertion</dd>
+        <dt>Calls agree</dt><dd>Starts within 20 bp · lengths within 9 bp</dd>
+        <dt>How common</dt><dd><a href="https://gnomad.broadinstitute.org/" target="_blank" rel="noopener">gnomAD<span aria-hidden="true"> ↗</span></a> <span style="color: #59636e">not found</span> · <a href="https://colorsdb.org/" target="_blank" rel="noopener">CoLoRSdb<span aria-hidden="true"> ↗</span></a> 0.18% · <a href="#population-heading">see below</a></dd>
+        <dt>Other calls nearby</dt><dd>154 bp deletion in K01 <span style="color: #59636e">(filtered out due to CoLoRSdb 16%)</span></dd>
+        <dt>Dosage</dt><dd>RAD51C haploinsufficiency: sufficient evidence (3) · triplosensitivity: no evidence (0)</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="calls-heading" style="display: flex; flex-direction: column; gap: 12px">
+      <h2 id="calls-heading" style="margin: 0; font-size: 20px; font-weight: 600">Samples and calls</h2>
+      <div style="overflow-x: auto; border: 1px solid #d1d9e0; border-radius: 12px">
+        <table style="border-collapse: collapse; width: 100%; min-width: 720px">
+          <thead>
+            <tr><th>Sample</th><th>Caller</th><th>Genotype</th><th>Reads showing the SV</th><th>Call starts</th><th>Call length</th></tr>
+          </thead>
+          <tbody>
+            <tr><td rowspan="2" style="font-weight: 600">E01.merged</td><td>sniffles2</td><td>1/1</td><td>8 of 10</td><td>58,726,417</td><td>216 bp</td></tr>
+            <tr><td>cutesv</td><td>1/1</td><td>9 of 9</td><td>58,726,437</td><td>207 bp</td></tr>
+            <tr><td rowspan="2" style="font-weight: 600">K01.merged</td><td>sniffles2</td><td>0/1</td><td>4 of 7</td><td>58,726,417</td><td>216 bp</td></tr>
+            <tr><td>cutesv</td><td>0/1</td><td>4 of 7</td><td>58,726,418</td><td>216 bp</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="context-heading" style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between">
+        <h2 id="context-heading" style="margin: 0; font-size: 20px; font-weight: 600">Transcripts around the SV</h2>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: #1f2328">
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 18px; height: 14px; background: #1f2328; border-radius: 2px"></span>Coding exon</span>
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 18px; height: 10px; background: transparent; border: 2.5px solid #1f2328; box-sizing: border-box; border-radius: 2px"></span>UTR</span>
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 18px; height: 2px; background: #1f2328"></span>Intron</span>
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 18px; height: 8px; background: repeating-linear-gradient(45deg, #59636e 0 2px, transparent 2px 5px)"></span>Promoter</span>
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 10px solid #00a171"></span>The SV (insertion point)</span>
+      </div>
+      <div style="overflow-x: auto; border: 1px solid #d1d9e0; border-radius: 12px; padding: 16px 0">
+        <div style="position: relative; width: 1200px; height: 260px">
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 52px; width: 450px; height: 208px; background: #f0f2f5"></div>
+          <div aria-hidden="true" style="position: absolute; left: 710px; top: 52px; width: 450px; height: 208px; background: #f0f2f5"></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 4px; width: 450px; height: 14px; border-left: 1px solid #aeb6bf; border-right: 1px solid #aeb6bf; box-sizing: border-box"></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 10px; width: 450px; height: 1px; background: #aeb6bf"></div>
+          <span style="position: absolute; left: 260px; top: 2px; width: 450px; text-align: center; font-size: 11px; line-height: 16px; color: #59636e"><span style="padding: 0 6px; background: #ffffff">1,000 bp</span></span>
+          <div aria-hidden="true" style="position: absolute; left: 710px; top: 4px; width: 450px; height: 14px; border-left: 1px solid #aeb6bf; border-right: 1px solid #aeb6bf; box-sizing: border-box"></div>
+          <div aria-hidden="true" style="position: absolute; left: 710px; top: 10px; width: 450px; height: 1px; background: #aeb6bf"></div>
+          <span style="position: absolute; left: 710px; top: 2px; width: 450px; text-align: center; font-size: 11px; line-height: 16px; color: #59636e"><span style="padding: 0 6px; background: #ffffff">1,000 bp</span></span>
+          <div style="position: absolute; left: 260px; top: 24px; width: 900px; height: 28px; border-bottom: 1px solid #d1d9e0; font-size: 11px; color: #59636e">
+            <span style="position: absolute; left: 9px; top: 4px">58,725,500</span>
+            <span style="position: absolute; left: 234px; top: 4px">58,726,000</span>
+            <span style="position: absolute; left: 459px; top: 4px">58,726,500</span>
+            <span style="position: absolute; left: 684px; top: 4px">58,727,000</span>
+          </div>
+          <div aria-hidden="true" style="position: absolute; left: 704px; top: 40px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 10px solid #00a171"></div>
+          <div aria-hidden="true" style="position: absolute; left: 709px; top: 50px; width: 2px; height: 6px; background: #00a171"></div>
+          <div aria-hidden="true" style="position: absolute; left: 709px; top: 52px; width: 2px; height: 208px; background: #00a171"></div>
+          <div style="position: absolute; left: 16px; top: 68px; width: 232px; font-size: 13px; line-height: 18px"><a href="GeneView.dc.html" style="font-weight: 700">RAD51C</a> ENST00000337432.9<br><span style="color: #59636e">MANE Select · + strand</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 83px; width: 900px; height: 2px; background: #1f2328"></div>
+          <span style="position: absolute; left: 266px; top: 90px; font-size: 11px; color: #59636e">← exon 7 is 2,317 bp away</span>
+          <span style="position: absolute; right: 46px; top: 90px; font-size: 11px; color: #59636e">exon 8 is 6,066 bp away →</span>
+          <div style="position: absolute; left: 16px; top: 128px; width: 232px; font-size: 13px; line-height: 18px"><a href="GeneView.dc.html" style="font-weight: 700">RAD51C</a> ENST00000461271.6<br><span style="color: #59636e">protein coding · + strand</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 143px; width: 900px; height: 2px; background: #1f2328"></div>
+          <span style="position: absolute; left: 266px; top: 150px; font-size: 11px; color: #59636e">← exon 7 is 2,317 bp away</span>
+          <span style="position: absolute; right: 46px; top: 150px; font-size: 11px; color: #59636e">exon 8 is 6,066 bp away →</span>
+          <div style="position: absolute; left: 16px; top: 188px; width: 232px; font-size: 13px; line-height: 18px"><a href="GeneView.dc.html" style="font-weight: 700">RAD51C</a> ENST00000583539.5<br><span style="color: #59636e">protein coding · + strand</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 203px; width: 900px; height: 2px; background: #1f2328"></div>
+          <span style="position: absolute; left: 266px; top: 210px; font-size: 11px; color: #59636e">← exon 7 is 2,317 bp away</span>
+          <span style="position: absolute; right: 46px; top: 210px; font-size: 11px; color: #59636e">exon 8 is 6,066 bp away →</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+        <button type="button" class="plain-button">Show 13 more transcripts</button>
+        <button type="button" class="plain-button">Show as a table</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="sequence-heading" style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between">
+        <h2 id="sequence-heading" style="margin: 0; font-size: 20px; font-weight: 600">Sequence</h2>
+        <span style="font-size: 13px; color: #59636e">The inserted bases, with 100 bp of reference on each side</span>
+      </div>
+      <div class="placeholder"><span class="placeholder-tag">Placeholder</span> Sequences and repeats aren’t in the database yet. The inserted bases are from Sniffles2’s call, the rest from hg38, and the repeat from UCSC’s Tandem Repeats Finder track. That track describes this stretch with 7 unit sizes; the highest-scoring is shown, and 5 more reach the window. The ones spanning the insertion point are assumed to continue through the inserted bases. RepeatMasker has no interspersed repeat here.</div>
+      <div class="legend">
+        <span class="legend-item"><span class="legend-swatches"><span class="swatch" style="height: 14px; background: #ccece3; border-top: 1px solid #00a171; border-bottom: 1px solid #00a171; box-sizing: border-box"></span></span>The SV (inserted bases)</span>
+        <span class="legend-item"><span class="legend-swatches"><span class="swatch" style="height: 12px; background: #56b4e9"></span><span class="swatch" style="height: 12px; background: #abdaf4"></span></span><span class="tip-wrap"><button type="button" class="info-button" aria-expanded="false" aria-controls="tip-repeat-1">Tandem repeat: 36 bp unit<span class="chip-info" aria-hidden="true">i</span></button><span id="tip-repeat-1" class="tip" role="region" aria-label="Tandem repeat: 36 bp unit" hidden>About 7 copies in the reference, about 13 with the insertion<br>chr17:58,726,418–58,726,669<br>Runs past the window</span></span></span>
+        <span class="legend-item"><span class="legend-swatches"></span><button type="button" class="link-button">Show 5 other repeat units</button></span>
+      </div>
+      <pre class="sequence" data-chrom="chr17" data-insert-length="216"><span class="seq-end">5′</span><span class="seq"><span class="b" data-p="58726317">A</span><span class="b" data-p="58726318">T</span><span class="b" data-p="58726319">T</span><span class="b" data-p="58726320">T</span><span class="b" data-p="58726321">A</span><span class="b" data-p="58726322">T</span><span class="b" data-p="58726323">T</span><span class="b" data-p="58726324">G</span><span class="b" data-p="58726325">A</span><span class="b" data-p="58726326">A</span><span class="b" data-p="58726327">T</span><span class="b" data-p="58726328">A</span><span class="b" data-p="58726329">T</span><span class="b" data-p="58726330">T</span><span class="b" data-p="58726331">T</span><span class="b" data-p="58726332">C</span><span class="b" data-p="58726333">T</span><span class="b" data-p="58726334">T</span><span class="b" data-p="58726335">A</span><span class="b" data-p="58726336">A</span><span class="b" data-p="58726337">C</span><span class="b" data-p="58726338">T</span><span class="b" data-p="58726339">G</span><span class="b" data-p="58726340">T</span><span class="b" data-p="58726341">C</span><span class="b" data-p="58726342">C</span><span class="b" data-p="58726343">T</span><span class="b" data-p="58726344">T</span><span class="b" data-p="58726345">T</span><span class="b" data-p="58726346">A</span><span class="b" data-p="58726347">T</span><span class="b" data-p="58726348">T</span><span class="b" data-p="58726349">G</span><span class="b" data-p="58726350">T</span><span class="b" data-p="58726351">G</span><span class="b" data-p="58726352">C</span><span class="b" data-p="58726353">A</span><span class="b" data-p="58726354">A</span><span class="b" data-p="58726355">A</span><span class="b" data-p="58726356">G</span><span class="b" data-p="58726357">C</span><span class="b" data-p="58726358">A</span><span class="b" data-p="58726359">C</span><span class="b" data-p="58726360">T</span><span class="b" data-p="58726361">G</span><span class="b" data-p="58726362">T</span><span class="b" data-p="58726363">A</span><span class="b" data-p="58726364">T</span><span class="b" data-p="58726365">G</span><span class="b" data-p="58726366">T</span><span class="b" data-p="58726367">A</span><span class="b" data-p="58726368">T</span><span class="b" data-p="58726369">A</span><span class="b" data-p="58726370">T</span><span class="b" data-p="58726371">A</span><span class="b" data-p="58726372">T</span><span class="b" data-p="58726373">G</span><span class="b" data-p="58726374">T</span><span class="b" data-p="58726375">G</span><span class="b" data-p="58726376">T</span><span class="b" data-p="58726377">A</span><span class="b" data-p="58726378">C</span><span class="b" data-p="58726379">A</span><span class="b" data-p="58726380">T</span><span class="b" data-p="58726381">A</span><span class="b" data-p="58726382">T</span><span class="b" data-p="58726383">A</span><span class="b" data-p="58726384">T</span><span class="b" data-p="58726385">A</span><span class="b" data-p="58726386">C</span><span class="b" data-p="58726387">G</span><span class="b" data-p="58726388">T</span><span class="b" data-p="58726389">G</span><span class="b" data-p="58726390">T</span><span class="b" data-p="58726391">A</span><span class="b" data-p="58726392">T</span><span class="b" data-p="58726393">G</span><span class="b" data-p="58726394">T</span><span class="b" data-p="58726395">A</span><span class="b" data-p="58726396">T</span></span>
+<span class="seq-end"></span><span class="seq"><span class="b" data-p="58726397">A</span><span class="b" data-p="58726398">T</span><span class="b" data-p="58726399">A</span><span class="b" data-p="58726400">T</span><span class="b" data-p="58726401">G</span><span class="b" data-p="58726402">T</span><span class="b" data-p="58726403">G</span><span class="b" data-p="58726404">T</span><span class="b" data-p="58726405">A</span><span class="b" data-p="58726406">T</span><span class="b" data-p="58726407">A</span><span class="b" data-p="58726408">T</span><span class="b" data-p="58726409">A</span><span class="b" data-p="58726410">T</span><span class="b" data-p="58726411">A</span><span class="b" data-p="58726412">T</span><span class="b" data-p="58726413">A</span><span class="b" data-p="58726414">G</span><span class="b" data-p="58726415">A</span><span class="b" data-p="58726416">T</span><span class="b" data-p="58726417">T</span></span><span class="seq" style="background: linear-gradient(#abdaf4,#abdaf4) 0 24px/100% 12px no-repeat, linear-gradient(#00a171,#00a171) 0 0/100% 1px no-repeat, linear-gradient(#00a171,#00a171) 0 19px/100% 1px no-repeat, linear-gradient(#ccece3,#ccece3) 0 0/100% 20px no-repeat"><span class="b" data-i="1">A</span><span class="b" data-i="2">T</span><span class="b" data-i="3">A</span><span class="b" data-i="4">T</span><span class="b" data-i="5">G</span><span class="b" data-i="6">T</span><span class="b" data-i="7">A</span><span class="b" data-i="8">T</span><span class="b" data-i="9">A</span><span class="b" data-i="10">T</span><span class="b" data-i="11">A</span><span class="b" data-i="12">T</span><span class="b" data-i="13">G</span><span class="b" data-i="14">T</span><span class="b" data-i="15">G</span><span class="b" data-i="16">T</span><span class="b" data-i="17">A</span><span class="b" data-i="18">T</span><span class="b" data-i="19">A</span><span class="b" data-i="20">C</span><span class="b" data-i="21">G</span><span class="b" data-i="22">T</span><span class="b" data-i="23">A</span><span class="b" data-i="24">T</span><span class="b" data-i="25">A</span><span class="b" data-i="26">G</span><span class="b" data-i="27">A</span><span class="b" data-i="28">T</span><span class="b" data-i="29">G</span><span class="b" data-i="30">T</span><span class="b" data-i="31">A</span><span class="b" data-i="32">T</span><span class="b" data-i="33">A</span><span class="b" data-i="34">T</span><span class="b" data-i="35">A</span><span class="b" data-i="36">C</span></span><span class="seq" style="background: linear-gradient(#56b4e9,#56b4e9) 0 24px/100% 12px no-repeat, linear-gradient(#00a171,#00a171) 0 0/100% 1px no-repeat, linear-gradient(#00a171,#00a171) 0 19px/100% 1px no-repeat, linear-gradient(#ccece3,#ccece3) 0 0/100% 20px no-repeat"><span class="b" data-i="37">A</span><span class="b" data-i="38">T</span><span class="b" data-i="39">A</span><span class="b" data-i="40">T</span><span class="b" data-i="41">G</span><span class="b" data-i="42">T</span><span class="b" data-i="43">A</span><span class="b" data-i="44">T</span><span class="b" data-i="45">A</span><span class="b" data-i="46">T</span><span class="b" data-i="47">A</span><span class="b" data-i="48">T</span><span class="b" data-i="49">G</span><span class="b" data-i="50">T</span><span class="b" data-i="51">G</span><span class="b" data-i="52">T</span><span class="b" data-i="53">A</span><span class="b" data-i="54">T</span><span class="b" data-i="55">A</span><span class="b" data-i="56">C</span><span class="b" data-i="57">G</span><span class="b" data-i="58">T</span><span class="b" data-i="59">A</span></span>
+<span class="seq-end"></span><span class="seq" style="background: linear-gradient(#56b4e9,#56b4e9) 0 24px/100% 12px no-repeat, linear-gradient(#00a171,#00a171) 0 0/100% 1px no-repeat, linear-gradient(#00a171,#00a171) 0 19px/100% 1px no-repeat, linear-gradient(#ccece3,#ccece3) 0 0/100% 20px no-repeat"><span class="b" data-i="60">T</span><span class="b" data-i="61">A</span><span class="b" data-i="62">G</span><span class="b" data-i="63">A</span><span class="b" data-i="64">T</span><span class="b" data-i="65">G</span><span class="b" data-i="66">T</span><span class="b" data-i="67">A</span><span class="b" data-i="68">T</span><span class="b" data-i="69">A</span><span class="b" data-i="70">T</span><span class="b" data-i="71">A</span><span class="b" data-i="72">C</span></span><span class="seq" style="background: linear-gradient(#abdaf4,#abdaf4) 0 24px/100% 12px no-repeat, linear-gradient(#00a171,#00a171) 0 0/100% 1px no-repeat, linear-gradient(#00a171,#00a171) 0 19px/100% 1px no-repeat, linear-gradient(#ccece3,#ccece3) 0 0/100% 20px no-repeat"><span class="b" data-i="73">A</span><span class="b" data-i="74">T</span><span class="b" data-i="75">A</span><span class="b" data-i="76">T</span><span class="b" data-i="77">G</span><span class="b" data-i="78">T</span><span class="b" data-i="79">A</span><span class="b" data-i="80">T</span><span class="b" data-i="81">A</span><span class="b" data-i="82">T</span><span class="b" data-i="83">A</span><span class="b" data-i="84">T</span><span class="b" data-i="85">G</span><span class="b" data-i="86">T</span><span class="b" data-i="87">G</span><span class="b" data-i="88">T</span><span class="b" data-i="89">A</span><span class="b" data-i="90">T</span><span class="b" data-i="91">A</span><span class="b" data-i="92">C</span><span class="b" data-i="93">G</span><span class="b" data-i="94">T</span><span class="b" data-i="95">A</span><span class="b" data-i="96">T</span><span class="b" data-i="97">A</span><span class="b" data-i="98">G</span><span class="b" data-i="99">A</span><span class="b" data-i="100">T</span><span class="b" data-i="101">G</span><span class="b" data-i="102">T</span><span class="b" data-i="103">A</span><span class="b" data-i="104">T</span><span class="b" data-i="105">A</span><span class="b" data-i="106">T</span><span class="b" data-i="107">A</span><span class="b" data-i="108">C</span></span><span class="seq" style="background: linear-gradient(#56b4e9,#56b4e9) 0 24px/100% 12px no-repeat, linear-gradient(#00a171,#00a171) 0 0/100% 1px no-repeat, linear-gradient(#00a171,#00a171) 0 19px/100% 1px no-repeat, linear-gradient(#ccece3,#ccece3) 0 0/100% 20px no-repeat"><span class="b" data-i="109">A</span><span class="b" data-i="110">T</span><span class="b" data-i="111">A</span><span class="b" data-i="112">T</span><span class="b" data-i="113">G</span><span class="b" data-i="114">T</span><span class="b" data-i="115">A</span><span class="b" data-i="116">T</span><span class="b" data-i="117">A</span><span class="b" data-i="118">T</span><span class="b" data-i="119">A</span><span class="b" data-i="120">T</span><span class="b" data-i="121">G</span><span class="b" data-i="122">T</span><span class="b" data-i="123">G</span><span class="b" data-i="124">T</span><span class="b" data-i="125">A</span><span class="b" data-i="126">T</span><span class="b" data-i="127">A</span><span class="b" data-i="128">C</span><span class="b" data-i="129">G</span><span class="b" data-i="130">T</span><span class="b" data-i="131">A</span><span class="b" data-i="132">T</span><span class="b" data-i="133">A</span><span class="b" data-i="134">G</span><span class="b" data-i="135">A</span><span class="b" data-i="136">T</span><span class="b" data-i="137">G</span><span class="b" data-i="138">T</span><span class="b" data-i="139">A</span></span>
+<span class="seq-end"></span><span class="seq" style="background: linear-gradient(#56b4e9,#56b4e9) 0 24px/100% 12px no-repeat, linear-gradient(#00a171,#00a171) 0 0/100% 1px no-repeat, linear-gradient(#00a171,#00a171) 0 19px/100% 1px no-repeat, linear-gradient(#ccece3,#ccece3) 0 0/100% 20px no-repeat"><span class="b" data-i="140">T</span><span class="b" data-i="141">A</span><span class="b" data-i="142">T</span><span class="b" data-i="143">A</span><span class="b" data-i="144">C</span></span><span class="seq" style="background: linear-gradient(#abdaf4,#abdaf4) 0 24px/100% 12px no-repeat, linear-gradient(#00a171,#00a171) 0 0/100% 1px no-repeat, linear-gradient(#00a171,#00a171) 0 19px/100% 1px no-repeat, linear-gradient(#ccece3,#ccece3) 0 0/100% 20px no-repeat"><span class="b" data-i="145">A</span><span class="b" data-i="146">T</span><span class="b" data-i="147">A</span><span class="b" data-i="148">T</span><span class="b" data-i="149">G</span><span class="b" data-i="150">T</span><span class="b" data-i="151">A</span><span class="b" data-i="152">T</span><span class="b" data-i="153">A</span><span class="b" data-i="154">T</span><span class="b" data-i="155">A</span><span class="b" data-i="156">T</span><span class="b" data-i="157">G</span><span class="b" data-i="158">T</span><span class="b" data-i="159">G</span><span class="b" data-i="160">T</span><span class="b" data-i="161">A</span><span class="b" data-i="162">T</span><span class="b" data-i="163">A</span><span class="b" data-i="164">C</span><span class="b" data-i="165">G</span><span class="b" data-i="166">T</span><span class="b" data-i="167">A</span><span class="b" data-i="168">T</span><span class="b" data-i="169">A</span><span class="b" data-i="170">G</span><span class="b" data-i="171">A</span><span class="b" data-i="172">T</span><span class="b" data-i="173">G</span><span class="b" data-i="174">T</span><span class="b" data-i="175">A</span><span class="b" data-i="176">T</span><span class="b" data-i="177">A</span><span class="b" data-i="178">T</span><span class="b" data-i="179">A</span><span class="b" data-i="180">C</span></span><span class="seq" style="background: linear-gradient(#56b4e9,#56b4e9) 0 24px/100% 12px no-repeat, linear-gradient(#00a171,#00a171) 0 0/100% 1px no-repeat, linear-gradient(#00a171,#00a171) 0 19px/100% 1px no-repeat, linear-gradient(#ccece3,#ccece3) 0 0/100% 20px no-repeat"><span class="b" data-i="181">A</span><span class="b" data-i="182">T</span><span class="b" data-i="183">A</span><span class="b" data-i="184">T</span><span class="b" data-i="185">G</span><span class="b" data-i="186">T</span><span class="b" data-i="187">A</span><span class="b" data-i="188">T</span><span class="b" data-i="189">A</span><span class="b" data-i="190">T</span><span class="b" data-i="191">A</span><span class="b" data-i="192">T</span><span class="b" data-i="193">G</span><span class="b" data-i="194">T</span><span class="b" data-i="195">G</span><span class="b" data-i="196">T</span><span class="b" data-i="197">A</span><span class="b" data-i="198">T</span><span class="b" data-i="199">A</span><span class="b" data-i="200">C</span><span class="b" data-i="201">G</span><span class="b" data-i="202">T</span><span class="b" data-i="203">A</span><span class="b" data-i="204">T</span><span class="b" data-i="205">A</span><span class="b" data-i="206">G</span><span class="b" data-i="207">A</span><span class="b" data-i="208">T</span><span class="b" data-i="209">G</span><span class="b" data-i="210">T</span><span class="b" data-i="211">A</span><span class="b" data-i="212">T</span><span class="b" data-i="213">A</span><span class="b" data-i="214">T</span><span class="b" data-i="215">A</span><span class="b" data-i="216">C</span></span><span class="seq" style="background: linear-gradient(#abdaf4,#abdaf4) 0 24px/100% 12px no-repeat"><span class="b" data-p="58726418">A</span><span class="b" data-p="58726419">T</span><span class="b" data-p="58726420">A</span></span>
+<span class="seq-end"></span><span class="seq" style="background: linear-gradient(#abdaf4,#abdaf4) 0 24px/100% 12px no-repeat"><span class="b" data-p="58726421">T</span><span class="b" data-p="58726422">G</span><span class="b" data-p="58726423">T</span><span class="b" data-p="58726424">A</span><span class="b" data-p="58726425">T</span><span class="b" data-p="58726426">A</span><span class="b" data-p="58726427">T</span><span class="b" data-p="58726428">A</span><span class="b" data-p="58726429">T</span><span class="b" data-p="58726430">G</span><span class="b" data-p="58726431">T</span><span class="b" data-p="58726432">G</span><span class="b" data-p="58726433">T</span><span class="b" data-p="58726434">A</span><span class="b" data-p="58726435">T</span><span class="b" data-p="58726436">A</span><span class="b" data-p="58726437">C</span><span class="b" data-p="58726438">G</span><span class="b" data-p="58726439">T</span><span class="b" data-p="58726440">A</span><span class="b" data-p="58726441">T</span><span class="b" data-p="58726442">A</span><span class="b" data-p="58726443">G</span><span class="b" data-p="58726444">A</span><span class="b" data-p="58726445">T</span><span class="b" data-p="58726446">G</span><span class="b" data-p="58726447">T</span><span class="b" data-p="58726448">A</span><span class="b" data-p="58726449">T</span><span class="b" data-p="58726450">A</span><span class="b" data-p="58726451">T</span><span class="b" data-p="58726452">A</span><span class="b" data-p="58726453">C</span></span><span class="seq" style="background: linear-gradient(#56b4e9,#56b4e9) 0 24px/100% 12px no-repeat"><span class="b" data-p="58726454">A</span><span class="b" data-p="58726455">T</span><span class="b" data-p="58726456">A</span><span class="b" data-p="58726457">T</span><span class="b" data-p="58726458">G</span><span class="b" data-p="58726459">T</span><span class="b" data-p="58726460">A</span><span class="b" data-p="58726461">T</span><span class="b" data-p="58726462">A</span><span class="b" data-p="58726463">T</span><span class="b" data-p="58726464">A</span><span class="b" data-p="58726465">T</span><span class="b" data-p="58726466">G</span><span class="b" data-p="58726467">T</span><span class="b" data-p="58726468">G</span><span class="b" data-p="58726469">T</span><span class="b" data-p="58726470">A</span><span class="b" data-p="58726471">T</span><span class="b" data-p="58726472">A</span><span class="b" data-p="58726473">C</span><span class="b" data-p="58726474">G</span><span class="b" data-p="58726475">T</span><span class="b" data-p="58726476">A</span><span class="b" data-p="58726477">T</span><span class="b" data-p="58726478">A</span><span class="b" data-p="58726479">G</span><span class="b" data-p="58726480">A</span><span class="b" data-p="58726481">T</span><span class="b" data-p="58726482">G</span><span class="b" data-p="58726483">T</span><span class="b" data-p="58726484">A</span><span class="b" data-p="58726485">T</span><span class="b" data-p="58726486">A</span><span class="b" data-p="58726487">T</span><span class="b" data-p="58726488">A</span><span class="b" data-p="58726489">C</span></span><span class="seq" style="background: linear-gradient(#abdaf4,#abdaf4) 0 24px/100% 12px no-repeat"><span class="b" data-p="58726490">A</span><span class="b" data-p="58726491">T</span><span class="b" data-p="58726492">A</span><span class="b" data-p="58726493">T</span><span class="b" data-p="58726494">G</span><span class="b" data-p="58726495">T</span><span class="b" data-p="58726496">A</span><span class="b" data-p="58726497">T</span><span class="b" data-p="58726498">A</span><span class="b" data-p="58726499">T</span><span class="b" data-p="58726500">A</span></span>
+<span class="seq-end"></span><span class="seq" style="background: linear-gradient(#abdaf4,#abdaf4) 0 24px/100% 12px no-repeat"><span class="b" data-p="58726501">T</span><span class="b" data-p="58726502">G</span><span class="b" data-p="58726503">T</span><span class="b" data-p="58726504">G</span><span class="b" data-p="58726505">T</span><span class="b" data-p="58726506">A</span><span class="b" data-p="58726507">T</span><span class="b" data-p="58726508">A</span><span class="b" data-p="58726509">C</span><span class="b" data-p="58726510">G</span><span class="b" data-p="58726511">T</span><span class="b" data-p="58726512">A</span><span class="b" data-p="58726513">T</span><span class="b" data-p="58726514">A</span><span class="b" data-p="58726515">G</span><span class="b" data-p="58726516">A</span><span class="b" data-p="58726517">T</span></span><span class="seq-end" style="margin: 0 0 0 14px; width: auto">3′</span></pre>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+        <button type="button" class="plain-button">Copy the inserted sequence</button>
+        <button type="button" class="plain-button">Copy with the flanks</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="population-heading" style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between">
+        <h2 id="population-heading" style="margin: 0; font-size: 20px; font-weight: 600">Population datasets</h2>
+        <span style="font-size: 13px; color: #59636e">chr17:58,726,317–58,726,769</span>
+      </div>
+      <div class="placeholder"><span class="placeholder-tag">Placeholder</span> Only the matched records are in the database yet. The others were looked up for this mockup.</div>
+      <p style="margin: 0; font-size: 14px; line-height: 22px">CoLoRSdb has the same 216 bp insertion 127 bp away, at 13%. In a repeat, one insertion can be placed at different positions, so this SV may be more common than its match.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px">
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 18px; height: 12px; background: #1f2328; border-radius: 2px"></span>Matched record</span>
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 18px; height: 12px; background: #59636e; border-radius: 2px"></span>Other record</span>
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 10px solid #59636e"></span>Insertion point</span>
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 2px; height: 14px; background: #00a171"></span>The SV</span>
+      </div>
+      <div style="overflow-x: auto; border: 1px solid #d1d9e0; border-radius: 12px; padding: 16px 0">
+        <div style="position: relative; width: 1200px; height: 464px">
+          <div aria-hidden="true" style="position: absolute; left: 460px; top: 28px; width: 2px; height: 436px; background: #00a171"></div>
+          <div style="position: absolute; left: 260px; top: 0px; width: 900px; height: 28px; border-bottom: 1px solid #d1d9e0; font-size: 11px; color: #59636e">
+            <span style="position: absolute; left: 137px; top: 4px">58,726,400</span>
+            <span style="position: absolute; left: 336px; top: 4px">58,726,500</span>
+            <span style="position: absolute; left: 534px; top: 4px">58,726,600</span>
+            <span style="position: absolute; left: 733px; top: 4px">58,726,700</span>
+          </div>
+          <div style="position: absolute; left: 16px; top: 40px; width: 232px; font-size: 13px; line-height: 18px"><b>This SV</b><br><span style="color: #59636e">216 bp insertion</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 455px; top: 42px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 10px solid #00a171"></div>
+          <div aria-hidden="true" style="position: absolute; left: 460px; top: 52px; width: 2px; height: 6px; background: #00a171"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 84px; width: 1144px; height: 1px; background: #e6eaef"></div>
+          <div style="position: absolute; left: 16px; top: 98px; width: 232px; font-size: 13px; line-height: 18px"><b>gnomAD</b> 474 bp deletion<br><span style="color: #59636e">0.76% · runs past the window</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 102px; width: 487px; height: 14px; background: #59636e; border-radius: 2px"></div>
+          <div style="position: absolute; left: 16px; top: 142px; width: 232px; font-size: 13px; line-height: 18px">56 bp insertion<br><span style="color: #59636e">0.46%</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 284px; top: 144px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 10px solid #59636e"></div>
+          <div aria-hidden="true" style="position: absolute; left: 289px; top: 154px; width: 2px; height: 6px; background: #59636e"></div>
+          <div style="position: absolute; left: 16px; top: 186px; width: 232px; font-size: 13px; line-height: 18px">54 bp duplication<br><span style="color: #59636e">0.33%</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 345px; top: 190px; width: 107px; height: 14px; background: #59636e; border-radius: 2px"></div>
+          <div style="position: absolute; left: 16px; top: 230px; width: 232px; font-size: 13px; line-height: 18px">333 bp deletion<br><span style="color: #59636e">12% · runs past the window</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 683px; top: 234px; width: 477px; height: 14px; background: #59636e; border-radius: 2px"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 274px; width: 1144px; height: 1px; background: #e6eaef"></div>
+          <div style="position: absolute; left: 16px; top: 288px; width: 232px; font-size: 13px; line-height: 18px"><b>CoLoRSdb</b> 216 bp insertion<br><span style="color: #59636e">0.18% · matched</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 455px; top: 290px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 10px solid #1f2328"></div>
+          <div aria-hidden="true" style="position: absolute; left: 460px; top: 300px; width: 2px; height: 6px; background: #1f2328"></div>
+          <div style="position: absolute; left: 16px; top: 332px; width: 232px; font-size: 13px; line-height: 18px">216 bp insertion<br><span style="color: #59636e">13%</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 707px; top: 334px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 10px solid #59636e"></div>
+          <div aria-hidden="true" style="position: absolute; left: 712px; top: 344px; width: 2px; height: 6px; background: #59636e"></div>
+          <div style="position: absolute; left: 16px; top: 376px; width: 232px; font-size: 13px; line-height: 18px">72 bp insertion<br><span style="color: #59636e">51%</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 455px; top: 378px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 10px solid #59636e"></div>
+          <div aria-hidden="true" style="position: absolute; left: 460px; top: 388px; width: 2px; height: 6px; background: #59636e"></div>
+          <div style="position: absolute; left: 16px; top: 420px; width: 232px; font-size: 13px; line-height: 18px">154 bp deletion<br><span style="color: #59636e">16%</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 534px; top: 424px; width: 306px; height: 14px; background: #59636e; border-radius: 2px"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+</x-dc>
+<div id="base-tip" role="status" hidden></div>
+<script>
+// Open a legend entry's details when its info button is clicked or tapped, closing
+// any other. Clicking the button again, clicking elsewhere, or pressing Escape closes it.
+function closeTips(except) {
+  for (const button of document.querySelectorAll(".info-button[aria-expanded=true]")) {
+    if (button === except) {
+      continue;
+    }
+    button.setAttribute("aria-expanded", "false");
+    document.getElementById(button.getAttribute("aria-controls")).hidden = true;
+  }
+}
+
+document.addEventListener("click", function (event) {
+  if (event.target.closest(".tip")) {
+    return;
+  }
+  const button = event.target.closest(".info-button");
+  closeTips(button);
+  if (!button) {
+    return;
+  }
+  const open = button.getAttribute("aria-expanded") !== "true";
+  const tip = document.getElementById(button.getAttribute("aria-controls"));
+  button.setAttribute("aria-expanded", String(open));
+  tip.hidden = !open;
+  // Shift the details left if they would run past the right edge of the window.
+  tip.style.left = "0px";
+  if (open) {
+    const overflow = tip.getBoundingClientRect().right - (document.documentElement.clientWidth - 16);
+    if (overflow > 0) {
+      tip.style.left = -overflow + "px";
+    }
+  }
+});
+
+document.addEventListener("keydown", function (event) {
+  if (event.key !== "Escape") {
+    return;
+  }
+  const open = document.querySelector(".info-button[aria-expanded=true]");
+  closeTips(null);
+  if (open) {
+    open.focus();
+  }
+});
+</script>
+<script>
+// Show a base's position above it when it's pointed at, or tapped on a touch screen.
+// Inserted bases have no reference position, so they show their place in the insertion.
+const baseTip = document.getElementById("base-tip");
+let tappedBase = null;
+
+function describeBase(base) {
+  const sequence = base.closest(".sequence");
+  if (base.dataset.p) {
+    return sequence.dataset.chrom + ":" + Number(base.dataset.p).toLocaleString("en-US");
+  }
+  return "Inserted base " + base.dataset.i + " of " + sequence.dataset.insertLength;
+}
+
+function showBaseTip(base) {
+  baseTip.textContent = describeBase(base);
+  baseTip.hidden = false;
+  const rect = base.getBoundingClientRect();
+  const width = baseTip.offsetWidth;
+  const left = Math.min(Math.max(8, rect.left + rect.width / 2 - width / 2), document.documentElement.clientWidth - width - 8);
+  baseTip.style.left = left + "px";
+  baseTip.style.top = rect.top - baseTip.offsetHeight - 6 + "px";
+}
+
+function hideBaseTip() {
+  baseTip.hidden = true;
+  if (tappedBase) {
+    tappedBase.classList.remove("is-active");
+    tappedBase = null;
+  }
+}
+
+document.addEventListener("mouseover", function (event) {
+  const base = event.target.closest(".b");
+  if (base) {
+    showBaseTip(base);
+  } else if (!tappedBase) {
+    baseTip.hidden = true;
+  }
+});
+
+// Only a touch tap keeps the tip open; with a mouse it follows the pointer.
+let lastPointerType = "mouse";
+document.addEventListener("pointerdown", function (event) {
+  lastPointerType = event.pointerType;
+});
+
+document.addEventListener("click", function (event) {
+  const base = event.target.closest(".b");
+  const wasTapped = base === tappedBase;
+  hideBaseTip();
+  if (base && !wasTapped && lastPointerType !== "mouse") {
+    tappedBase = base;
+    base.classList.add("is-active");
+    showBaseTip(base);
+  }
+});
+
+document.addEventListener("scroll", hideBaseTip, true);
+</script>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
