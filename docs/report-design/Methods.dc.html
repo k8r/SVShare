@@ -39,6 +39,11 @@ a{color:#0074b5}a:hover{color:#005a8c}
 .inline-path{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;background:#f6f8fa;border:1px solid #e6eaef;border-radius:4px;padding:1px 4px}
 .file-row{display:grid;grid-template-columns:120px 1fr;gap:12px;margin-top:8px;font-style:normal;color:#1f2328}
 .file-row code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;overflow-wrap:anywhere}
+.credits{width:100%;border-collapse:collapse;font-size:14px;line-height:22px}
+.credits th{text-align:left;font-size:13px;font-weight:600;color:#59636e;padding:0 16px 8px 0;border-bottom:1px solid #d1d9e0}
+.credits td{padding:8px 16px 8px 0;border-bottom:1px solid #e6eaef;vertical-align:top}
+.credits tr:last-child td{border-bottom:none}
+.credits td:first-child{white-space:nowrap}
 @media (max-width:640px){.command-row{grid-template-columns:1fr auto}.command-label{grid-column:1 / -1;padding-top:0}}
 </style>
 </helmet>
@@ -125,6 +130,28 @@ a{color:#0074b5}a:hover{color:#005a8c}
       <h2 id="report-title" class="card-title">svshare report</h2>
       <div class="command-row"><span class="command-label">Report</span><pre class="command">python3 -m svshare report /Volumes/Patriot/Data/SVShare/K01_E01_v3/svshare.db --caller-support both --overlaps-any-gene</pre><button type="button" class="copy-button">Copy</button></div><p class="version">SVShare <i>version not saved yet</i> · made 20 Nov 2026</p>
     </section>
+    <section aria-labelledby="credits-title" class="card">
+      <h2 id="credits-title" class="card-title">Credits</h2>
+      <p class="step-text">SVShare is built on these tools and datasets. If you use this report in your work, please cite them.</p>
+      <table class="credits">
+        <thead><tr><th scope="col">Tool or dataset</th><th scope="col">Used for</th><th scope="col">Cite</th></tr></thead>
+        <tbody>
+          <tr><td><a class="tool" href="https://github.com/brentp/mosdepth" target="_blank" rel="noopener">mosdepth<span aria-hidden="true"> ↗</span></a></td><td>Read depth</td><td><a href="https://doi.org/10.1093/bioinformatics/btx699" target="_blank" rel="noopener">Pedersen &amp; Quinlan, <i>Bioinformatics</i> 2018</a></td></tr>
+          <tr><td><a class="tool" href="https://github.com/fritzsedlazeck/Sniffles" target="_blank" rel="noopener">Sniffles2<span aria-hidden="true"> ↗</span></a></td><td>SV calls</td><td><a href="https://doi.org/10.1038/s41587-023-02024-y" target="_blank" rel="noopener">Smolka et al., <i>Nat Biotechnol</i> 2024</a></td></tr>
+          <tr><td><a class="tool" href="https://github.com/tjiangHIT/cuteSV" target="_blank" rel="noopener">cuteSV<span aria-hidden="true"> ↗</span></a></td><td>SV calls</td><td><a href="https://doi.org/10.1186/s13059-020-02107-y" target="_blank" rel="noopener">Jiang et al., <i>Genome Biol</i> 2020</a></td></tr>
+          <tr><td><a class="tool" href="https://samtools.github.io/bcftools/" target="_blank" rel="noopener">bcftools<span aria-hidden="true"> ↗</span></a></td><td>Dropping calls</td><td><a href="https://doi.org/10.1093/gigascience/giab008" target="_blank" rel="noopener">Danecek et al., <i>GigaScience</i> 2021</a></td></tr>
+          <tr><td><a class="tool" href="https://github.com/mkirsche/Jasmine" target="_blank" rel="noopener">Jasmine<span aria-hidden="true"> ↗</span></a></td><td>Grouping calls</td><td><a href="https://doi.org/10.1038/s41592-022-01753-3" target="_blank" rel="noopener">Kirsche et al., <i>Nat Methods</i> 2023</a></td></tr>
+          <tr><td><a class="tool" href="https://bedtools.readthedocs.io/" target="_blank" rel="noopener">bedtools<span aria-hidden="true"> ↗</span></a></td><td>Finding genes</td><td><a href="https://doi.org/10.1093/bioinformatics/btq033" target="_blank" rel="noopener">Quinlan &amp; Hall, <i>Bioinformatics</i> 2010</a></td></tr>
+          <tr><td><a class="tool" href="https://gnomad.broadinstitute.org/" target="_blank" rel="noopener">gnomAD<span aria-hidden="true"> ↗</span></a></td><td>How common</td><td><a href="https://doi.org/10.1038/s41586-020-2287-8" target="_blank" rel="noopener">Collins et al., <i>Nature</i> 2020</a></td></tr>
+          <tr><td><a class="tool" href="https://colorsdb.org/" target="_blank" rel="noopener">CoLoRSdb<span aria-hidden="true"> ↗</span></a></td><td>How common</td><td><a href="https://doi.org/10.5281/zenodo.14814308" target="_blank" rel="noopener">CoLoRS, CoLoRSdb v1.2.0, Zenodo 2025</a></td></tr>
+          <tr><td><a class="tool" href="https://www.gencodegenes.org/human/" target="_blank" rel="noopener">GENCODE<span aria-hidden="true"> ↗</span></a></td><td>Genes and transcripts</td><td><a href="https://doi.org/10.1093/nar/gkae1078" target="_blank" rel="noopener">Mudge et al., <i>Nucleic Acids Res</i> 2025</a></td></tr>
+          <tr><td><a class="tool" href="https://www.genenames.org/" target="_blank" rel="noopener">HGNC<span aria-hidden="true"> ↗</span></a></td><td>Gene names</td><td><a href="https://doi.org/10.1093/nar/gkac888" target="_blank" rel="noopener">Seal et al., <i>Nucleic Acids Res</i> 2023</a></td></tr>
+          <tr><td><a class="tool" href="https://www.ncbi.nlm.nih.gov/gene/" target="_blank" rel="noopener">NCBI Gene<span aria-hidden="true"> ↗</span></a></td><td>Gene summaries</td><td><a href="https://doi.org/10.1093/nar/gku1055" target="_blank" rel="noopener">Brown et al., <i>Nucleic Acids Res</i> 2015</a></td></tr>
+          <tr><td><a class="tool" href="https://dosage.clinicalgenome.org/" target="_blank" rel="noopener">ClinGen<span aria-hidden="true"> ↗</span></a></td><td>Dosage scores</td><td><a href="https://doi.org/10.1056/NEJMsr1406261" target="_blank" rel="noopener">Rehm et al., <i>N Engl J Med</i> 2015</a></td></tr>
+        </tbody>
+      </table>
+      <div class="placeholder"><span class="placeholder-tag">Placeholder</span> gnomAD v4’s SV paper isn’t out yet, so this cites the 2020 gnomAD SV paper. Tandem Repeats Finder, RepeatMasker and UCSC’s RepeatMasker table join the list once SVShare uses them.</div>
+    </section>
   </main>
 </div>
 </x-dc>
@@ -146,7 +173,7 @@ document.addEventListener("click", function (event) {
   });
 });
 </script>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
 class Component extends DCLogic {
   renderVals() {
     return {};
