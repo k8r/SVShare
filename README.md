@@ -116,3 +116,24 @@ PALB2
 `--region` keeps SVs that overlap a region given as `<chrom>:<start>-<end>`, e.g. `chr17:43044295-43125483`.
 
 `--near-reference-gap` handles SVs within 1,000 bp of a gap in the reference, a stretch of unknown sequence written as N's. Reads can't align to a gap, so SVs there are usually artifacts of the gap's placeholder length. By default they're left out; `include` keeps them and `only` keeps just them. The report's `near_reference_gap` column describes how close each one is.
+
+## Credits
+
+SVShare is built on these tools and datasets. If you use SVShare in your work, please cite them.
+
+| Tool or dataset | Used for | Cite |
+|---|---|---|
+| [mosdepth](https://github.com/brentp/mosdepth) | Read depth | Pedersen & Quinlan, *Bioinformatics* 2018. [doi:10.1093/bioinformatics/btx699](https://doi.org/10.1093/bioinformatics/btx699) |
+| [Sniffles2](https://github.com/fritzsedlazeck/Sniffles) | SV calls | Smolka et al., *Nat Biotechnol* 2024. [doi:10.1038/s41587-023-02024-y](https://doi.org/10.1038/s41587-023-02024-y) |
+| [cuteSV](https://github.com/tjiangHIT/cuteSV) | SV calls | Jiang et al., *Genome Biol* 2020. [doi:10.1186/s13059-020-02107-y](https://doi.org/10.1186/s13059-020-02107-y) |
+| [bcftools](https://samtools.github.io/bcftools/) | Dropping calls | Danecek et al., *GigaScience* 2021. [doi:10.1093/gigascience/giab008](https://doi.org/10.1093/gigascience/giab008) |
+| [Jasmine](https://github.com/mkirsche/Jasmine) | Grouping calls | Kirsche et al., *Nat Methods* 2023. [doi:10.1038/s41592-022-01753-3](https://doi.org/10.1038/s41592-022-01753-3) |
+| [bedtools](https://bedtools.readthedocs.io/) | Finding genes | Quinlan & Hall, *Bioinformatics* 2010. [doi:10.1093/bioinformatics/btq033](https://doi.org/10.1093/bioinformatics/btq033) |
+| [gnomAD](https://gnomad.broadinstitute.org/) | How common | Collins et al., *Nature* 2020. [doi:10.1038/s41586-020-2287-8](https://doi.org/10.1038/s41586-020-2287-8) |
+| [CoLoRSdb](https://colorsdb.org/) | How common | CoLoRS, CoLoRSdb v1.2.0, Zenodo 2025. [doi:10.5281/zenodo.14814308](https://doi.org/10.5281/zenodo.14814308) |
+| [GENCODE](https://www.gencodegenes.org/human/) | Genes and transcripts | Mudge et al., *Nucleic Acids Res* 2025. [doi:10.1093/nar/gkae1078](https://doi.org/10.1093/nar/gkae1078) |
+| [HGNC](https://www.genenames.org/) | Gene names | Seal et al., *Nucleic Acids Res* 2023. [doi:10.1093/nar/gkac888](https://doi.org/10.1093/nar/gkac888) |
+| [NCBI Gene](https://www.ncbi.nlm.nih.gov/gene/) | Gene summaries | Brown et al., *Nucleic Acids Res* 2015. [doi:10.1093/nar/gku1055](https://doi.org/10.1093/nar/gku1055) |
+| [ClinGen](https://dosage.clinicalgenome.org/) | Dosage scores | Rehm et al., *N Engl J Med* 2015. [doi:10.1056/NEJMsr1406261](https://doi.org/10.1056/NEJMsr1406261) |
+
+gnomAD v4's SV paper isn't out yet, so this cites the 2020 gnomAD SV paper.
