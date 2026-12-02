@@ -1,6 +1,6 @@
 # SVShare
 
-A tool for comparing, filtering, and annotating structural variants across samples.
+A tool for calling, comparing, filtering, and annotating structural variants across samples, as a first look before closer analysis.
 
 ## Development Setup
 
