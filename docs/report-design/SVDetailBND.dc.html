@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SV detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0074b5}a:hover{color:#005a8c}
+th{text-align:left;font-weight:600;font-size:12px;color:#59636e;padding:10px 12px;border-bottom:1px solid #d1d9e0;white-space:nowrap;background:#f6f8fa}
+td{padding:10px 12px;border-bottom:1px solid #e6eaef;vertical-align:top;font-size:14px}
+.summary{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:10px 24px;padding:20px;border:1px solid #d1d9e0;border-radius:12px;align-items:baseline}
+.summary dt{font-size:13px;font-weight:600;color:#59636e}
+.summary dd{margin:0;font-size:15px}
+@media (max-width:640px){.summary{grid-template-columns:1fr;gap:2px}.summary dd{margin-bottom:10px}}
+.placeholder{border:1px dashed #aeb6bf;border-radius:8px;padding:10px 12px;font-size:13px;color:#59636e;background:#fbfcfd}
+.placeholder-tag{display:inline-block;padding:1px 6px;margin-right:6px;border-radius:4px;background:#e6eaef;color:#1f2328;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.sequence{margin:0;padding:16px;border:1px solid #d1d9e0;border-radius:12px;overflow-x:auto;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:15px;line-height:68px}
+.seq{display:inline-block;line-height:20px;padding-bottom:28px;vertical-align:top}
+.seq-end{display:inline-block;line-height:20px;vertical-align:top;width:28px;color:#59636e;user-select:none}
+.swatch{display:inline-block;width:18px}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px 24px;font-size:13px}
+.legend-item{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center}
+.legend-swatches{display:inline-flex;gap:4px;align-items:center}
+.tip-wrap{position:relative;display:inline-flex;align-items:center}
+.info-button{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.info-button:focus-visible{outline:2px solid #0074b5;outline-offset:2px;border-radius:4px}
+.chip-info{width:16px;height:16px;border-radius:50%;border:1px solid #59636e;color:#59636e;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-style:italic;font-family:Georgia,serif}
+.info-button:hover .chip-info,.info-button[aria-expanded=true] .chip-info{border-color:#0074b5;color:#0074b5}
+.tip{position:absolute;z-index:10;top:calc(100% + 6px);left:0;width:300px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 14px;border:1px solid #d1d9e0;border-radius:10px;background:#ffffff;box-shadow:0 8px 24px rgba(31,35,40,.14);font-size:13px;line-height:20px;color:#1f2328}
+.tip[hidden]{display:none}
+.b{padding:0 2px;border-radius:2px;cursor:default}
+.b:hover,.b.is-active{outline:1px solid #1f2328}
+#base-tip{position:fixed;z-index:20;padding:4px 8px;border-radius:6px;background:#1f2328;color:#ffffff;font:500 12px/16px Inter,system-ui,sans-serif;white-space:nowrap;pointer-events:none}
+#base-tip[hidden]{display:none}
+.link-button{min-height:24px;padding:0;border:0;background:none;font:inherit;color:#0074b5;text-align:left;cursor:pointer}
+.link-button:hover{color:#005a8c;text-decoration:underline}
+.link-button:focus-visible{outline:2px solid #0074b5;outline-offset:2px;border-radius:4px}
+.plain-button{min-height:44px;padding:0 16px;border:1px solid #d1d9e0;border-radius:8px;background:#ffffff;font:inherit;font-size:14px;font-weight:500;color:#1f2328}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1f2328; background: #ffffff; min-height: 100vh">
+  <main style="max-width: 1280px; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 48px">
+    <section style="display: flex; flex-direction: column; gap: 12px">
+      <nav aria-label="SVs" style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px">
+        <a href="Main.dc.html">← All SVs</a>
+        <span aria-hidden="true" style="color: #aeb6bf">|</span>
+        <a href="#">← Previous SV</a>
+        <a href="#">Next SV →</a>
+      </nav>
+      <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700">Breakend joining chr5 and chr7</h1>
+      <div class="placeholder"><span class="placeholder-tag">Prototype</span> SVShare doesn’t save a breakend’s mate chromosome or join direction yet.</div>
+      <dl class="summary">
+        <dt>This end</dt><dd>chr5:7,262,719 (<a href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&amp;position=chr5:7261719-7263719&amp;highlight=hg38.chr5:7262719-7262719%23ABB3BC" target="_blank" rel="noopener">UCSC<span aria-hidden="true"> ↗</span></a>)</dd>
+        <dt>Joined to</dt><dd>chr7:120,891,393 (<a href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&amp;position=chr7:120890393-120892393&amp;highlight=hg38.chr7:120891393-120891393%23ABB3BC" target="_blank" rel="noopener">UCSC<span aria-hidden="true"> ↗</span></a>) · <a href="#">view from chr7 →</a></dd>
+        <dt>Join</dt><dd>The DNA before each point, joined end to end, so the chr7 piece runs backward</dd>
+        <dt>Parts hit</dt><dd>chr5 end <span style="color: #59636e">none</span> · chr7 end <span style="padding: 2px 8px; border-radius: 4px; background: #59636e; color: #ffffff; font-size: 12px">promoter</span> <span style="color: #59636e">of ENSG00000301402 (lncRNA)</span></dd>
+        <dt>Support</dt><dd>Both callers found it in K01, neither in E01 · in the weakest call, 5 of 16 reads show the join</dd>
+        <dt>Calls agree</dt><dd>Both calls at the same two positions, within 1 bp</dd>
+        <dt>How common</dt><dd><span style="color: #59636e">not known: gnomAD’s breakends all fail its filters, and CoLoRSdb has none</span></dd>
+        <dt>Other calls nearby</dt><dd>5,292 bp insertion, 381 bp away, in E01</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="calls-heading" style="display: flex; flex-direction: column; gap: 12px">
+      <h2 id="calls-heading" style="margin: 0; font-size: 20px; font-weight: 600">Samples and calls</h2>
+      <div style="overflow-x: auto; border: 1px solid #d1d9e0; border-radius: 12px">
+        <table style="border-collapse: collapse; width: 100%; min-width: 720px">
+          <thead>
+            <tr><th>Sample</th><th>Caller</th><th>Genotype</th><th>Reads showing the join</th><th>This end</th><th>Joined to</th></tr>
+          </thead>
+          <tbody>
+            <tr><td rowspan="2" style="font-weight: 600">K01.merged</td><td>sniffles2</td><td>0/1</td><td>5 of 10</td><td>chr5:7,262,719</td><td>chr7:120,891,393</td></tr>
+            <tr><td>cutesv</td><td>0/1</td><td>5 of 16</td><td>chr5:7,262,719</td><td>chr7:120,891,394</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="where-heading" style="display: flex; flex-direction: column; gap: 12px">
+      <h2 id="where-heading" style="margin: 0; font-size: 20px; font-weight: 600">Where the ends are</h2>
+      <div style="overflow-x: auto; border: 1px solid #d1d9e0; border-radius: 12px; padding: 16px 0">
+        <svg viewBox="0 0 1200 210" width="1200" height="210" role="img" aria-label="chr5 and chr7 drawn to scale; the joined DNA runs along chr5 up to 7.3 Mb, then into chr7 at 120.9 Mb and back along it" style="display: block; font-family: Inter, system-ui, sans-serif">
+          <text x="16" y="53" font-size="14" font-weight="600" fill="#1f2328">chr5</text>
+          <rect x="96" y="40" width="998" height="18" rx="9" fill="#e6eaef" stroke="#aeb6bf"/>
+          <rect x="350" y="44" width="29" height="10" fill="#aeb6bf"/>
+          <text x="364" y="74" font-size="11" text-anchor="middle" fill="#59636e">centromere</text>
+          <text x="1102" y="53" font-size="11" fill="#59636e">181.54 Mb</text>
+          <text x="16" y="163" font-size="14" font-weight="600" fill="#1f2328">chr7</text>
+          <rect x="96" y="150" width="876" height="18" rx="9" fill="#e6eaef" stroke="#aeb6bf"/>
+          <rect x="416" y="154" width="22" height="10" fill="#aeb6bf"/>
+          <text x="427" y="184" font-size="11" text-anchor="middle" fill="#59636e">centromere</text>
+          <text x="980" y="163" font-size="11" fill="#59636e">159.35 Mb</text>
+          <path d="M 100 49 H 128 Q 136 49 136 58 C 136 120, 761 88, 761 150 Q 761 159 752 159 H 566" fill="none" stroke="#998F00" stroke-width="2"/>
+          <path d="M 108 44 L 118 49 L 108 54 z" fill="#998F00"/>
+          <path d="M 568 154 L 558 159 L 568 164 z" fill="#998F00"/>
+          <line x1="136" y1="30" x2="136" y2="46" stroke="#998F00" stroke-width="3"/>
+          <line x1="761" y1="162" x2="761" y2="178" stroke="#998F00" stroke-width="3"/>
+          <text x="144" y="34" font-size="12" fill="#1f2328">7,262,719</text>
+          <text x="769" y="186" font-size="12" fill="#1f2328">120,891,393</text>
+        </svg>
+      </div>
+    </section>
+
+    <section aria-labelledby="ends-heading" style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between">
+        <h2 id="ends-heading" style="margin: 0; font-size: 20px; font-weight: 600">Transcripts around the SV</h2>
+        <span style="font-size: 13px; color: #59636e">1,000 bp on each side of each end</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px">
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 18px; height: 10px; background: #8c959f; border-radius: 2px"></span>Non-coding exon</span>
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 18px; height: 2px; background: #1f2328"></span>Intron</span>
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 18px; height: 8px; background: repeating-linear-gradient(45deg, #59636e 0 2px, transparent 2px 5px)"></span>Promoter</span>
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 2px; height: 14px; background: #998F00"></span>The SV (breakend)</span>
+      </div>
+      <div style="overflow-x: auto; border: 1px solid #d1d9e0; border-radius: 12px; padding: 16px 0">
+        <div style="position: relative; width: 1200px; height: 130px">
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 4px; width: 450px; height: 14px; border-left: 1px solid #aeb6bf; border-right: 1px solid #aeb6bf; box-sizing: border-box"></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 10px; width: 450px; height: 1px; background: #aeb6bf"></div>
+          <span style="position: absolute; left: 260px; top: 2px; width: 450px; text-align: center; font-size: 11px; line-height: 16px; color: #59636e"><span style="padding: 0 6px; background: #ffffff">1,000 bp</span></span>
+          <div aria-hidden="true" style="position: absolute; left: 710px; top: 4px; width: 450px; height: 14px; border-left: 1px solid #aeb6bf; border-right: 1px solid #aeb6bf; box-sizing: border-box"></div>
+          <div aria-hidden="true" style="position: absolute; left: 710px; top: 10px; width: 450px; height: 1px; background: #aeb6bf"></div>
+          <span style="position: absolute; left: 710px; top: 2px; width: 450px; text-align: center; font-size: 11px; line-height: 16px; color: #59636e"><span style="padding: 0 6px; background: #ffffff">1,000 bp</span></span>
+          <div style="position: absolute; left: 260px; top: 24px; width: 900px; height: 28px; border-bottom: 1px solid #d1d9e0; font-size: 11px; color: #59636e">
+            <span style="position: absolute; left: 126px; top: 4px; transform: translateX(-50%)">7,262,000</span>
+            <span style="position: absolute; left: 351px; top: 4px; transform: translateX(-50%)">7,262,500</span>
+            <span style="position: absolute; left: 576px; top: 4px; transform: translateX(-50%)">7,263,000</span>
+            <span style="position: absolute; left: 801px; top: 4px; transform: translateX(-50%)">7,263,500</span>
+          </div>
+          <div aria-hidden="true" style="position: absolute; left: 709px; top: 24px; width: 2px; height: 106px; background: #998F00"></div>
+          <div style="position: absolute; left: 16px; top: 64px; font-size: 16px; line-height: 22px; font-weight: 600">chr5</div>
+          <div aria-hidden="true" style="position: absolute; left: 708px; top: 66px; width: 4px; height: 18px; background: #998F00; border-radius: 1px"></div>
+          <div style="position: absolute; left: 16px; top: 100px; width: 232px; font-size: 13px; line-height: 18px; color: #59636e">No transcripts nearby</div>
+          <span style="position: absolute; left: 266px; top: 102px; font-size: 11px; color: #59636e">← nearest transcript, ENSG00000308577 (lncRNA), is 9,958 bp away</span>
+        </div>
+      </div>
+      <div style="overflow-x: auto; border: 1px solid #d1d9e0; border-radius: 12px; padding: 16px 0">
+        <div style="position: relative; width: 1200px; height: 206px">
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 4px; width: 450px; height: 14px; border-left: 1px solid #aeb6bf; border-right: 1px solid #aeb6bf; box-sizing: border-box"></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 10px; width: 450px; height: 1px; background: #aeb6bf"></div>
+          <span style="position: absolute; left: 260px; top: 2px; width: 450px; text-align: center; font-size: 11px; line-height: 16px; color: #59636e"><span style="padding: 0 6px; background: #ffffff">1,000 bp</span></span>
+          <div aria-hidden="true" style="position: absolute; left: 710px; top: 4px; width: 450px; height: 14px; border-left: 1px solid #aeb6bf; border-right: 1px solid #aeb6bf; box-sizing: border-box"></div>
+          <div aria-hidden="true" style="position: absolute; left: 710px; top: 10px; width: 450px; height: 1px; background: #aeb6bf"></div>
+          <span style="position: absolute; left: 710px; top: 2px; width: 450px; text-align: center; font-size: 11px; line-height: 16px; color: #59636e"><span style="padding: 0 6px; background: #ffffff">1,000 bp</span></span>
+          <div style="position: absolute; left: 260px; top: 24px; width: 900px; height: 28px; border-bottom: 1px solid #d1d9e0; font-size: 11px; color: #59636e">
+            <span style="position: absolute; left: 48px; top: 4px; transform: translateX(-50%)">120,890,500</span>
+            <span style="position: absolute; left: 273px; top: 4px; transform: translateX(-50%)">120,891,000</span>
+            <span style="position: absolute; left: 498px; top: 4px; transform: translateX(-50%)">120,891,500</span>
+            <span style="position: absolute; left: 723px; top: 4px; transform: translateX(-50%)">120,892,000</span>
+          </div>
+          <div aria-hidden="true" style="position: absolute; left: 709px; top: 24px; width: 2px; height: 182px; background: #998F00"></div>
+          <div style="position: absolute; left: 16px; top: 64px; font-size: 16px; line-height: 22px; font-weight: 600">chr7</div>
+          <div aria-hidden="true" style="position: absolute; left: 708px; top: 66px; width: 4px; height: 18px; background: #998F00; border-radius: 1px"></div>
+          <div style="position: absolute; left: 16px; top: 100px; width: 232px; font-size: 13px; line-height: 18px"><a href="GeneView.dc.html" style="font-weight: 700">ENSG00000301402</a> ENST00000778696.1<br><span style="color: #59636e">lncRNA · − strand</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 110px; width: 198px; height: 2px; background: #1f2328"></div>
+          <div aria-hidden="true" style="position: absolute; left: 458px; top: 106px; width: 86px; height: 10px; background: #8c959f; border-radius: 2px"></div>
+          <div aria-hidden="true" style="position: absolute; left: 544px; top: 107px; width: 616px; height: 8px; background: repeating-linear-gradient(45deg, #59636e 0 2px, transparent 2px 5px)"></div>
+          <span style="position: absolute; left: 266px; top: 118px; font-size: 11px; color: #59636e">← exon 2 is 13,166 bp away</span>
+          <div style="position: absolute; left: 16px; top: 160px; width: 232px; font-size: 13px; line-height: 18px"><a href="GeneView.dc.html" style="font-weight: 700">ENSG00000301402</a> ENST00000778694.1<br><span style="color: #59636e">lncRNA · − strand</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 170px; width: 900px; height: 2px; background: #1f2328"></div>
+          <span style="position: absolute; left: 266px; top: 178px; font-size: 11px; color: #59636e">← exon 3 is 13,166 bp away</span>
+          <span style="position: absolute; right: 46px; top: 178px; font-size: 11px; color: #59636e">exon 2 is 53,342 bp away →</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="sequence-heading" style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between">
+        <h2 id="sequence-heading" style="margin: 0; font-size: 20px; font-weight: 600">Sequence across the join</h2>
+        <span style="font-size: 13px; color: #59636e">100 bp from each side</span>
+      </div>
+      <div class="placeholder"><span class="placeholder-tag">Placeholder</span> Sequences aren’t in the database yet. These bases are from hg38. Repeats aren’t marked.</div>
+      <div class="legend">
+        <span class="legend-item"><span class="legend-swatches"><span class="swatch" style="height: 14px; border: 1px solid #aeb6bf; box-sizing: border-box"></span></span>chr5 bases</span>
+        <span class="legend-item"><span class="legend-swatches"><span class="swatch" style="height: 14px; background: #e6eaef"></span></span>chr7 bases, running backward (reverse complement)</span>
+      </div>
+      <pre class="sequence"><span class="seq-end">5′</span><span class="seq" data-chrom="chr5"><span class="b" data-p="7262620">G</span><span class="b" data-p="7262621">G</span><span class="b" data-p="7262622">C</span><span class="b" data-p="7262623">C</span><span class="b" data-p="7262624">C</span><span class="b" data-p="7262625">C</span><span class="b" data-p="7262626">A</span><span class="b" data-p="7262627">C</span><span class="b" data-p="7262628">C</span><span class="b" data-p="7262629">C</span><span class="b" data-p="7262630">C</span><span class="b" data-p="7262631">T</span><span class="b" data-p="7262632">A</span><span class="b" data-p="7262633">T</span><span class="b" data-p="7262634">C</span><span class="b" data-p="7262635">T</span><span class="b" data-p="7262636">C</span><span class="b" data-p="7262637">C</span><span class="b" data-p="7262638">C</span><span class="b" data-p="7262639">T</span><span class="b" data-p="7262640">T</span><span class="b" data-p="7262641">C</span><span class="b" data-p="7262642">G</span><span class="b" data-p="7262643">C</span><span class="b" data-p="7262644">T</span><span class="b" data-p="7262645">G</span><span class="b" data-p="7262646">A</span><span class="b" data-p="7262647">C</span><span class="b" data-p="7262648">T</span><span class="b" data-p="7262649">C</span><span class="b" data-p="7262650">T</span><span class="b" data-p="7262651">T</span><span class="b" data-p="7262652">T</span><span class="b" data-p="7262653">T</span><span class="b" data-p="7262654">C</span><span class="b" data-p="7262655">G</span><span class="b" data-p="7262656">G</span><span class="b" data-p="7262657">A</span><span class="b" data-p="7262658">C</span><span class="b" data-p="7262659">T</span><span class="b" data-p="7262660">C</span><span class="b" data-p="7262661">A</span><span class="b" data-p="7262662">G</span><span class="b" data-p="7262663">C</span><span class="b" data-p="7262664">C</span><span class="b" data-p="7262665">T</span><span class="b" data-p="7262666">G</span><span class="b" data-p="7262667">C</span><span class="b" data-p="7262668">C</span><span class="b" data-p="7262669">T</span><span class="b" data-p="7262670">G</span><span class="b" data-p="7262671">C</span><span class="b" data-p="7262672">A</span><span class="b" data-p="7262673">C</span><span class="b" data-p="7262674">C</span><span class="b" data-p="7262675">C</span><span class="b" data-p="7262676">A</span><span class="b" data-p="7262677">G</span><span class="b" data-p="7262678">G</span><span class="b" data-p="7262679">T</span><span class="b" data-p="7262680">G</span><span class="b" data-p="7262681">A</span><span class="b" data-p="7262682">T</span><span class="b" data-p="7262683">T</span><span class="b" data-p="7262684">A</span><span class="b" data-p="7262685">A</span><span class="b" data-p="7262686">A</span><span class="b" data-p="7262687">A</span><span class="b" data-p="7262688">G</span><span class="b" data-p="7262689">C</span><span class="b" data-p="7262690">T</span><span class="b" data-p="7262691">T</span><span class="b" data-p="7262692">T</span><span class="b" data-p="7262693">A</span><span class="b" data-p="7262694">T</span><span class="b" data-p="7262695">T</span><span class="b" data-p="7262696">G</span><span class="b" data-p="7262697">C</span><span class="b" data-p="7262698">T</span><span class="b" data-p="7262699">C</span><span class="b" data-p="7262700">A</span><span class="b" data-p="7262701">C</span><span class="b" data-p="7262702">A</span><span class="b" data-p="7262703">C</span><span class="b" data-p="7262704">A</span><span class="b" data-p="7262705">A</span><span class="b" data-p="7262706">A</span><span class="b" data-p="7262707">A</span><span class="b" data-p="7262708">C</span><span class="b" data-p="7262709">C</span><span class="b" data-p="7262710">T</span><span class="b" data-p="7262711">G</span><span class="b" data-p="7262712">T</span><span class="b" data-p="7262713">T</span><span class="b" data-p="7262714">T</span><span class="b" data-p="7262715">G</span><span class="b" data-p="7262716">A</span><span class="b" data-p="7262717">T</span><span class="b" data-p="7262718">G</span><span class="b" data-p="7262719">G</span></span><span aria-label="the join" style="display: inline-block; width: 2px; height: 28px; margin: 0 4px; background: #998F00; vertical-align: top"></span><span class="seq" data-chrom="chr7" data-flipped="1" style="background: linear-gradient(#e6eaef,#e6eaef) 0 0/100% 20px no-repeat"><span class="b" data-p="120891393">A</span><span class="b" data-p="120891392">C</span><span class="b" data-p="120891391">T</span><span class="b" data-p="120891390">G</span><span class="b" data-p="120891389">T</span><span class="b" data-p="120891388">C</span><span class="b" data-p="120891387">A</span><span class="b" data-p="120891386">G</span><span class="b" data-p="120891385">G</span><span class="b" data-p="120891384">C</span><span class="b" data-p="120891383">C</span><span class="b" data-p="120891382">T</span><span class="b" data-p="120891381">C</span><span class="b" data-p="120891380">T</span><span class="b" data-p="120891379">G</span><span class="b" data-p="120891378">A</span><span class="b" data-p="120891377">G</span><span class="b" data-p="120891376">C</span><span class="b" data-p="120891375">C</span><span class="b" data-p="120891374">T</span><span class="b" data-p="120891373">A</span><span class="b" data-p="120891372">A</span><span class="b" data-p="120891371">G</span><span class="b" data-p="120891370">C</span><span class="b" data-p="120891369">T</span><span class="b" data-p="120891368">A</span><span class="b" data-p="120891367">A</span><span class="b" data-p="120891366">G</span><span class="b" data-p="120891365">C</span><span class="b" data-p="120891364">C</span><span class="b" data-p="120891363">A</span><span class="b" data-p="120891362">T</span><span class="b" data-p="120891361">C</span><span class="b" data-p="120891360">A</span><span class="b" data-p="120891359">T</span><span class="b" data-p="120891358">A</span><span class="b" data-p="120891357">C</span><span class="b" data-p="120891356">C</span><span class="b" data-p="120891355">C</span><span class="b" data-p="120891354">C</span><span class="b" data-p="120891353">T</span><span class="b" data-p="120891352">G</span><span class="b" data-p="120891351">T</span><span class="b" data-p="120891350">G</span><span class="b" data-p="120891349">A</span><span class="b" data-p="120891348">C</span><span class="b" data-p="120891347">C</span><span class="b" data-p="120891346">T</span><span class="b" data-p="120891345">G</span><span class="b" data-p="120891344">C</span><span class="b" data-p="120891343">A</span><span class="b" data-p="120891342">C</span><span class="b" data-p="120891341">T</span><span class="b" data-p="120891340">T</span><span class="b" data-p="120891339">A</span><span class="b" data-p="120891338">C</span><span class="b" data-p="120891337">A</span><span class="b" data-p="120891336">C</span><span class="b" data-p="120891335">A</span><span class="b" data-p="120891334">T</span><span class="b" data-p="120891333">C</span><span class="b" data-p="120891332">C</span><span class="b" data-p="120891331">A</span><span class="b" data-p="120891330">G</span><span class="b" data-p="120891329">A</span><span class="b" data-p="120891328">T</span><span class="b" data-p="120891327">G</span><span class="b" data-p="120891326">G</span><span class="b" data-p="120891325">C</span><span class="b" data-p="120891324">C</span><span class="b" data-p="120891323">A</span><span class="b" data-p="120891322">G</span><span class="b" data-p="120891321">T</span><span class="b" data-p="120891320">T</span><span class="b" data-p="120891319">C</span><span class="b" data-p="120891318">C</span><span class="b" data-p="120891317">T</span><span class="b" data-p="120891316">G</span><span class="b" data-p="120891315">C</span><span class="b" data-p="120891314">C</span><span class="b" data-p="120891313">A</span><span class="b" data-p="120891312">T</span><span class="b" data-p="120891311">A</span><span class="b" data-p="120891310">A</span><span class="b" data-p="120891309">C</span><span class="b" data-p="120891308">T</span><span class="b" data-p="120891307">G</span><span class="b" data-p="120891306">A</span><span class="b" data-p="120891305">T</span><span class="b" data-p="120891304">G</span><span class="b" data-p="120891303">A</span><span class="b" data-p="120891302">C</span><span class="b" data-p="120891301">A</span><span class="b" data-p="120891300">T</span><span class="b" data-p="120891299">T</span><span class="b" data-p="120891298">G</span><span class="b" data-p="120891297">C</span><span class="b" data-p="120891296">A</span><span class="b" data-p="120891295">C</span><span class="b" data-p="120891294">C</span></span><span class="seq-end" style="margin: 0 0 0 14px; width: auto">3′</span></pre>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+        <button type="button" class="plain-button">Copy the joined sequence</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="population-heading" style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between">
+        <h2 id="population-heading" style="margin: 0; font-size: 20px; font-weight: 600">Population datasets</h2>
+        <span style="font-size: 13px; color: #59636e">Around each end</span>
+      </div>
+      <div class="placeholder"><span class="placeholder-tag">Placeholder</span> Nearby records aren’t in the database yet; these were looked up for this mockup.</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px">
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 10px solid #59636e"></span>Insertion point</span>
+        <span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 2px; height: 14px; background: #998F00"></span>The SV (breakend)</span>
+      </div>
+      <div style="overflow-x: auto; border: 1px solid #d1d9e0; border-radius: 12px; padding: 16px 0">
+        <div style="position: relative; width: 1200px; height: 746px">
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 52px; width: 450px; height: 694px; background: #f6f8fa"></div>
+          <div aria-hidden="true" style="position: absolute; left: 710px; top: 52px; width: 450px; height: 694px; background: #f6f8fa"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 95px; width: 1144px; height: 44px; background: #ffffff"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 95px; width: 1144px; height: 1px; background: #c4ccd4"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 138px; width: 1144px; height: 1px; background: #c4ccd4"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 533px; width: 1144px; height: 44px; background: #ffffff"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 533px; width: 1144px; height: 1px; background: #c4ccd4"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 576px; width: 1144px; height: 1px; background: #c4ccd4"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 51px; width: 1144px; height: 1px; background: #c4ccd4"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 745px; width: 1144px; height: 1px; background: #c4ccd4"></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 4px; width: 450px; height: 14px; border-left: 1px solid #aeb6bf; border-right: 1px solid #aeb6bf; box-sizing: border-box"></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 10px; width: 450px; height: 1px; background: #aeb6bf"></div>
+          <span style="position: absolute; left: 260px; top: 2px; width: 450px; text-align: center; font-size: 11px; line-height: 16px; color: #59636e"><span style="padding: 0 6px; background: #ffffff">1,000 bp</span></span>
+          <div aria-hidden="true" style="position: absolute; left: 710px; top: 4px; width: 450px; height: 14px; border-left: 1px solid #aeb6bf; border-right: 1px solid #aeb6bf; box-sizing: border-box"></div>
+          <div aria-hidden="true" style="position: absolute; left: 710px; top: 10px; width: 450px; height: 1px; background: #aeb6bf"></div>
+          <span style="position: absolute; left: 710px; top: 2px; width: 450px; text-align: center; font-size: 11px; line-height: 16px; color: #59636e"><span style="padding: 0 6px; background: #ffffff">1,000 bp</span></span>
+          <div style="position: absolute; left: 260px; top: 24px; width: 900px; height: 28px; border-bottom: 1px solid #d1d9e0; font-size: 11px; color: #59636e">
+            <span style="position: absolute; left: 126px; top: 4px; transform: translateX(-50%)">7,262,000</span>
+            <span style="position: absolute; left: 351px; top: 4px; transform: translateX(-50%)">7,262,500</span>
+            <span style="position: absolute; left: 576px; top: 4px; transform: translateX(-50%)">7,263,000</span>
+            <span style="position: absolute; left: 801px; top: 4px; transform: translateX(-50%)">7,263,500</span>
+          </div>
+          <div aria-hidden="true" style="position: absolute; left: 709px; top: 24px; width: 2px; height: 722px; background: #998F00"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 265px; width: 1144px; height: 44px; background: rgba(31, 35, 40, 0.065)"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 353px; width: 1144px; height: 44px; background: rgba(31, 35, 40, 0.065)"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 441px; width: 1144px; height: 44px; background: rgba(31, 35, 40, 0.065)"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 703px; width: 1144px; height: 44px; background: rgba(31, 35, 40, 0.065)"></div>
+          <div style="position: absolute; left: 16px; top: 64px; font-size: 16px; line-height: 22px; font-weight: 600">This SV, chr5 end</div>
+          <div aria-hidden="true" style="position: absolute; left: 708px; top: 66px; width: 4px; height: 18px; background: #998F00; border-radius: 1px"></div>
+          <div style="position: absolute; left: 16px; top: 144px; font-size: 16px; line-height: 22px; font-weight: 600">gnomAD</div>
+          <div style="position: absolute; left: 16px; top: 174px; font-size: 14px; line-height: 20px; font-weight: 600; color: #59636e">Matched</div>
+          <div style="position: absolute; left: 16px; top: 200px; font-size: 13px; line-height: 18px; color: #59636e">Not looked up for breakends</div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 234px; width: 1144px; height: 0; border-top: 1px dashed #c4ccd4"></div>
+          <div style="position: absolute; left: 16px; top: 244px; font-size: 14px; line-height: 20px; font-weight: 600; color: #59636e">Others in the window</div>
+          <div style="position: absolute; left: 16px; top: 270px; width: 232px; font-size: 13px; line-height: 18px">51 bp deletion<br><span style="color: #59636e">0.0008%</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 495px; top: 274px; width: 23px; height: 14px; background: #59636e; border-radius: 2px"></div>
+          <div style="position: absolute; left: 16px; top: 314px; width: 232px; font-size: 13px; line-height: 18px">1,223 bp deletion<br><span style="color: #59636e">0.0071%</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 714px; top: 318px; width: 446px; height: 14px; background: linear-gradient(to right, #59636e, #59636e calc(100% - 32px), transparent); border-radius: 2px"></div>
+          <div style="position: absolute; left: 16px; top: 358px; width: 232px; font-size: 13px; line-height: 18px">5,750 bp deletion<br><span style="color: #59636e">0.044%</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 386px; top: 362px; width: 774px; height: 14px; background: linear-gradient(to right, #59636e, #59636e calc(100% - 32px), transparent); border-radius: 2px"></div>
+          <div style="position: absolute; left: 16px; top: 402px; width: 232px; font-size: 13px; line-height: 18px">6,500 bp duplication<br><span style="color: #59636e">0.018%</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 386px; top: 406px; width: 774px; height: 14px; background: linear-gradient(to right, #59636e, #59636e calc(100% - 32px), transparent); border-radius: 2px"></div>
+          <div style="position: absolute; left: 16px; top: 446px; width: 232px; font-size: 13px; line-height: 18px">8,000 bp deletion<br><span style="color: #59636e">0.0008%</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 450px; width: 126px; height: 14px; background: linear-gradient(to right, transparent, #59636e 32px, #59636e); border-radius: 2px"></div>
+          <button type="button" class="plain-button" style="position: absolute; left: 16px; top: 488px; min-height: 36px; font-size: 13px">Show 6 more</button>
+          <div style="position: absolute; left: 16px; top: 582px; font-size: 16px; line-height: 22px; font-weight: 600">CoLoRSdb</div>
+          <div style="position: absolute; left: 16px; top: 612px; font-size: 14px; line-height: 20px; font-weight: 600; color: #59636e">Matched</div>
+          <div style="position: absolute; left: 16px; top: 638px; font-size: 13px; line-height: 18px; color: #59636e">Not looked up for breakends</div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 672px; width: 1144px; height: 0; border-top: 1px dashed #c4ccd4"></div>
+          <div style="position: absolute; left: 16px; top: 682px; font-size: 14px; line-height: 20px; font-weight: 600; color: #59636e">Others in the window</div>
+          <div style="position: absolute; left: 16px; top: 708px; width: 232px; font-size: 13px; line-height: 18px">1,285 bp deletion<br><span style="color: #59636e">14%</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 680px; top: 712px; width: 480px; height: 14px; background: linear-gradient(to right, #59636e, #59636e calc(100% - 32px), transparent); border-radius: 2px"></div>
+        </div>
+      </div>
+      <div style="overflow-x: auto; border: 1px solid #d1d9e0; border-radius: 12px; padding: 16px 0">
+        <div style="position: relative; width: 1200px; height: 746px">
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 52px; width: 450px; height: 694px; background: #f6f8fa"></div>
+          <div aria-hidden="true" style="position: absolute; left: 710px; top: 52px; width: 450px; height: 694px; background: #f6f8fa"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 95px; width: 1144px; height: 44px; background: #ffffff"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 95px; width: 1144px; height: 1px; background: #c4ccd4"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 138px; width: 1144px; height: 1px; background: #c4ccd4"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 533px; width: 1144px; height: 44px; background: #ffffff"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 533px; width: 1144px; height: 1px; background: #c4ccd4"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 576px; width: 1144px; height: 1px; background: #c4ccd4"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 51px; width: 1144px; height: 1px; background: #c4ccd4"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 745px; width: 1144px; height: 1px; background: #c4ccd4"></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 4px; width: 450px; height: 14px; border-left: 1px solid #aeb6bf; border-right: 1px solid #aeb6bf; box-sizing: border-box"></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 10px; width: 450px; height: 1px; background: #aeb6bf"></div>
+          <span style="position: absolute; left: 260px; top: 2px; width: 450px; text-align: center; font-size: 11px; line-height: 16px; color: #59636e"><span style="padding: 0 6px; background: #ffffff">1,000 bp</span></span>
+          <div aria-hidden="true" style="position: absolute; left: 710px; top: 4px; width: 450px; height: 14px; border-left: 1px solid #aeb6bf; border-right: 1px solid #aeb6bf; box-sizing: border-box"></div>
+          <div aria-hidden="true" style="position: absolute; left: 710px; top: 10px; width: 450px; height: 1px; background: #aeb6bf"></div>
+          <span style="position: absolute; left: 710px; top: 2px; width: 450px; text-align: center; font-size: 11px; line-height: 16px; color: #59636e"><span style="padding: 0 6px; background: #ffffff">1,000 bp</span></span>
+          <div style="position: absolute; left: 260px; top: 24px; width: 900px; height: 28px; border-bottom: 1px solid #d1d9e0; font-size: 11px; color: #59636e">
+            <span style="position: absolute; left: 48px; top: 4px; transform: translateX(-50%)">120,890,500</span>
+            <span style="position: absolute; left: 273px; top: 4px; transform: translateX(-50%)">120,891,000</span>
+            <span style="position: absolute; left: 498px; top: 4px; transform: translateX(-50%)">120,891,500</span>
+            <span style="position: absolute; left: 723px; top: 4px; transform: translateX(-50%)">120,892,000</span>
+          </div>
+          <div aria-hidden="true" style="position: absolute; left: 709px; top: 24px; width: 2px; height: 722px; background: #998F00"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 265px; width: 1144px; height: 44px; background: rgba(31, 35, 40, 0.065)"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 353px; width: 1144px; height: 44px; background: rgba(31, 35, 40, 0.065)"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 441px; width: 1144px; height: 44px; background: rgba(31, 35, 40, 0.065)"></div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 703px; width: 1144px; height: 44px; background: rgba(31, 35, 40, 0.065)"></div>
+          <div style="position: absolute; left: 16px; top: 64px; font-size: 16px; line-height: 22px; font-weight: 600">This SV, chr7 end</div>
+          <div aria-hidden="true" style="position: absolute; left: 708px; top: 66px; width: 4px; height: 18px; background: #998F00; border-radius: 1px"></div>
+          <div style="position: absolute; left: 16px; top: 144px; font-size: 16px; line-height: 22px; font-weight: 600">gnomAD</div>
+          <div style="position: absolute; left: 16px; top: 174px; font-size: 14px; line-height: 20px; font-weight: 600; color: #59636e">Matched</div>
+          <div style="position: absolute; left: 16px; top: 200px; font-size: 13px; line-height: 18px; color: #59636e">Not looked up for breakends</div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 234px; width: 1144px; height: 0; border-top: 1px dashed #c4ccd4"></div>
+          <div style="position: absolute; left: 16px; top: 244px; font-size: 14px; line-height: 20px; font-weight: 600; color: #59636e">Others in the window</div>
+          <div style="position: absolute; left: 16px; top: 270px; width: 232px; font-size: 13px; line-height: 18px">113 bp deletion<br><span style="color: #59636e">0.027%</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 274px; width: 42px; height: 14px; background: linear-gradient(to right, transparent, #59636e 32px, #59636e); border-radius: 2px"></div>
+          <div style="position: absolute; left: 16px; top: 314px; width: 232px; font-size: 13px; line-height: 18px">5,290 bp duplication<br><span style="color: #59636e">0.0016%</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 318px; width: 327px; height: 14px; background: linear-gradient(to right, transparent, #59636e 32px, #59636e); border-radius: 2px"></div>
+          <div style="position: absolute; left: 16px; top: 358px; width: 232px; font-size: 13px; line-height: 18px">6,110 bp deletion<br><span style="color: #59636e">0.0008%</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 362px; width: 223px; height: 14px; background: linear-gradient(to right, transparent, #59636e 32px, #59636e); border-radius: 2px"></div>
+          <div style="position: absolute; left: 16px; top: 402px; width: 232px; font-size: 13px; line-height: 18px">40 kb deletion<br><span style="color: #59636e">0.0095%</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 406px; width: 900px; height: 14px; background: linear-gradient(to right, transparent, #59636e 32px, #59636e calc(100% - 32px), transparent); border-radius: 2px"></div>
+          <div style="position: absolute; left: 16px; top: 446px; width: 232px; font-size: 13px; line-height: 18px">49 kb duplication<br><span style="color: #59636e">0.0008%</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 260px; top: 450px; width: 900px; height: 14px; background: linear-gradient(to right, transparent, #59636e 32px, #59636e calc(100% - 32px), transparent); border-radius: 2px"></div>
+          <button type="button" class="plain-button" style="position: absolute; left: 16px; top: 488px; min-height: 36px; font-size: 13px">Show 4 more</button>
+          <div style="position: absolute; left: 16px; top: 582px; font-size: 16px; line-height: 22px; font-weight: 600">CoLoRSdb</div>
+          <div style="position: absolute; left: 16px; top: 612px; font-size: 14px; line-height: 20px; font-weight: 600; color: #59636e">Matched</div>
+          <div style="position: absolute; left: 16px; top: 638px; font-size: 13px; line-height: 18px; color: #59636e">Not looked up for breakends</div>
+          <div aria-hidden="true" style="position: absolute; left: 16px; top: 672px; width: 1144px; height: 0; border-top: 1px dashed #c4ccd4"></div>
+          <div style="position: absolute; left: 16px; top: 682px; font-size: 14px; line-height: 20px; font-weight: 600; color: #59636e">Others in the window</div>
+          <div style="position: absolute; left: 16px; top: 708px; width: 232px; font-size: 13px; line-height: 18px">20 bp insertion<br><span style="color: #59636e">2.3%</span></div>
+          <div aria-hidden="true" style="position: absolute; left: 296px; top: 710px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 10px solid #59636e"></div>
+          <div aria-hidden="true" style="position: absolute; left: 301px; top: 720px; width: 2px; height: 6px; background: #59636e"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+</x-dc>
+<div id="base-tip" role="status" hidden></div>
+<script>
+// Open a legend entry's details when its info button is clicked or tapped, closing
+// any other. Clicking the button again, clicking elsewhere, or pressing Escape closes it.
+function closeTips(except) {
+  for (const button of document.querySelectorAll(".info-button[aria-expanded=true]")) {
+    if (button === except) {
+      continue;
+    }
+    button.setAttribute("aria-expanded", "false");
+    document.getElementById(button.getAttribute("aria-controls")).hidden = true;
+  }
+}
+
+document.addEventListener("click", function (event) {
+  if (event.target.closest(".tip")) {
+    return;
+  }
+  const button = event.target.closest(".info-button");
+  closeTips(button);
+  if (!button) {
+    return;
+  }
+  const open = button.getAttribute("aria-expanded") !== "true";
+  const tip = document.getElementById(button.getAttribute("aria-controls"));
+  button.setAttribute("aria-expanded", String(open));
+  tip.hidden = !open;
+  // Shift the details left if they would run past the right edge of the window.
+  tip.style.left = "0px";
+  if (open) {
+    const overflow = tip.getBoundingClientRect().right - (document.documentElement.clientWidth - 16);
+    if (overflow > 0) {
+      tip.style.left = -overflow + "px";
+    }
+  }
+});
+
+document.addEventListener("keydown", function (event) {
+  if (event.key !== "Escape") {
+    return;
+  }
+  const open = document.querySelector(".info-button[aria-expanded=true]");
+  closeTips(null);
+  if (open) {
+    open.focus();
+  }
+});
+</script>
+<script>
+// Show a base's position above it when it's pointed at, or tapped on a touch screen.
+// Inserted bases have no reference position, so they show their place in the insertion.
+const baseTip = document.getElementById("base-tip");
+let tappedBase = null;
+
+function describeBase(base) {
+  const sequence = base.closest("[data-chrom]");
+  if (base.dataset.p) {
+    return sequence.dataset.chrom + ":" + Number(base.dataset.p).toLocaleString("en-US") + (sequence.dataset.flipped ? ", reverse strand" : "");
+  }
+  return "Inserted base " + base.dataset.i + " of " + sequence.dataset.insertLength;
+}
+
+function showBaseTip(base) {
+  baseTip.textContent = describeBase(base);
+  baseTip.hidden = false;
+  const rect = base.getBoundingClientRect();
+  const width = baseTip.offsetWidth;
+  const left = Math.min(Math.max(8, rect.left + rect.width / 2 - width / 2), document.documentElement.clientWidth - width - 8);
+  baseTip.style.left = left + "px";
+  baseTip.style.top = rect.top - baseTip.offsetHeight - 6 + "px";
+}
+
+function hideBaseTip() {
+  baseTip.hidden = true;
+  if (tappedBase) {
+    tappedBase.classList.remove("is-active");
+    tappedBase = null;
+  }
+}
+
+document.addEventListener("mouseover", function (event) {
+  const base = event.target.closest(".b");
+  if (base) {
+    showBaseTip(base);
+  } else if (!tappedBase) {
+    baseTip.hidden = true;
+  }
+});
+
+// Only a touch tap keeps the tip open; with a mouse it follows the pointer.
+let lastPointerType = "mouse";
+document.addEventListener("pointerdown", function (event) {
+  lastPointerType = event.pointerType;
+});
+
+document.addEventListener("click", function (event) {
+  const base = event.target.closest(".b");
+  const wasTapped = base === tappedBase;
+  hideBaseTip();
+  if (base && !wasTapped && lastPointerType !== "mouse") {
+    tappedBase = base;
+    base.classList.add("is-active");
+    showBaseTip(base);
+  }
+});
+
+document.addEventListener("scroll", hideBaseTip, true);
+</script>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
